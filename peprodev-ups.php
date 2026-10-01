@@ -7,7 +7,7 @@ Tags: profile, dashboard, login-registration
 Author: Pepro Dev. Group
 Author URI: https://peprodev.com/pepro-ultimate-profile-solution/
 Plugin URI: https://wordpress.org/plugins/peprodev-ups/
-Version: 8.3.0
+Version: 8.3.1
 Requires at least: 5.0
 Tested up to: 7.1
 Requires PHP: 7.2
@@ -32,7 +32,7 @@ if (!class_exists("PeproDevUPS")) {
   class PeproDevUPS {
     public $td          = "peprodev-ups";
     public $db_slug     = "peprodev-ups";
-    public $version     = "8.3.0";
+    public $version     = "8.3.1";
     public $db_version  = "8.0.4"; // database schema version: tables unchanged since 8.0.4, so no dbDelta run on update
     public $setting_key = "peprodev_ups_profile";
     public $title = "PeproDev Profile";
@@ -73,6 +73,7 @@ if (!class_exists("PeproDevUPS")) {
 
         add_action("init", function(){ load_plugin_textdomain("peprodev-ups", false, dirname(plugin_basename(__FILE__)) . "/languages/"); });
         add_action("admin_init", array($this, "admin_init"), 20);
+        $this->fill_default_settings();
         $cur_version = $this->read("profile_db_version", get_option("peprodev_ups_profile_db", NULL));
 
         if (!is_null($cur_version) && version_compare($cur_version, "8.0", "ge")) {
@@ -294,15 +295,33 @@ if (!class_exists("PeproDevUPS")) {
         "verification_email_template"    => htmlentities(implode(PHP_EOL, $def_mail_body)),
         "fileds_redirect"                => '[{"role": "everyone", "url": "{profile}", "text": "' . __("Profile", "peprodev-ups") . '", "login": "yes", "register": "yes", "logout": "no" }]',
         "login_register_type"            => "email",
-        "login_pro_verify"               => "both",
+        "login_pro_verify"               => "sms",
         "auto_login_after_reg"           => "yes",
         "show_email_login_form"          => "yes",
         "show_mobile_login_form"         => "yes",
         "active_mobile_login_form"       => "no",
-        "force_register_form"            => "",
-        "no_popup_alert"                 => "no",
+        "force_register_form"            => "none",
       ];
       return apply_filters("peprodev-ups/setting_defaults", $array);
+    }
+    /**
+     * Give every setting that was never saved its default value, once per site.
+     *
+     * The option used to be created by the first set() call (version marker, dashboard page) before
+     * admin_init could add the defaults, so new sites started with every login/register switch off
+     * and an empty login form. Values a site already saved are never changed.
+     */
+    public function fill_default_settings() {
+      $opt = get_option($this->setting_key, null);
+      if (is_array($opt) && !empty($opt["defaults_filled"])) return;
+      $opt = is_array($opt) ? $opt : array();
+      // a site that saved its login settings, or still has pre-8.0 options to migrate, keeps exactly what it has
+      $configured = isset($opt["login_register_type"]) || false !== get_option("PeproDevUPS_Core___loginregister-reglogin_type", false);
+      if (!$configured) {
+        $opt = $opt + $this->setting_defaults();
+      }
+      $opt["defaults_filled"] = $this->version;
+      update_option($this->setting_key, $opt, "no");
     }
     public function admin_init($hook) {
       add_option($this->setting_key, $this->setting_defaults(), "", "no");

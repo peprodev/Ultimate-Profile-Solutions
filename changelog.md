@@ -8,6 +8,7 @@ Developed by [Pepro Development Group](https://pepro.dev/), Lead Developer: [Ami
 <summary><strong>Version 8.x.x</strong></summary>
 &nbsp;
 
+- [Version 8.3.1](#version-831)
 - [Version 8.3.0](#version-830)
 - [Version 8.2.41](#version-8241)
 - [Version 8.2.40](#version-8240)
@@ -109,6 +110,10 @@ Developed by [Pepro Development Group](https://pepro.dev/), Lead Developer: [Ami
 </details>
 
 ---
+
+## Version 8.3.1
+- Release date: 2026-10-01 | 1405-07-09  [&uarr;](#table-of-contents)
+- **Fixed** New sites started with every login/register switch off and an empty login form: the settings option was created by an early `set()` call before the defaults could be added. Sites that never saved the login settings now get the defaults once (username/email + password login, mobile and email forms shown, mobile verification in the profile, automatic register form, auto-login after registration, short notice instead of a popup, modern UI on); sites that saved their settings, or still have pre-8.0 options to migrate, keep exactly what they have
 
 ## Version 8.3.0
 - Release date: 2026-10-01 | 1405-07-09  [&uarr;](#table-of-contents)
