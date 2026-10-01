@@ -31,11 +31,11 @@ fi
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 mkdir -p "$tmp/peprodev-ups" dist
+# hidden files/folders (git, editor and tool settings) and upper-case notes (README.md and similar) stay out
 rsync -a ./ "$tmp/peprodev-ups/" \
-  --exclude='.git' --exclude='.gitignore' --exclude='.github' --exclude='.DS_Store' \
+  --exclude='.*' \
   --exclude='bin' --exclude='dist' --exclude='node_modules' --exclude='*.map' \
-  --exclude='README.md' --exclude='jsconfig.json' --exclude='.idea' --exclude='.vscode' \
-  --exclude='.claude' --exclude='CLAUDE.md' --exclude='AGENTS.md'
+  --exclude='[A-Z]*[A-Z].md' --exclude='jsconfig.json'
 
 out="dist/peprodev-ups-$ver.zip"
 rm -f "$out"
