@@ -34,7 +34,7 @@ mkdir -p "$tmp/peprodev-ups" dist
 # hidden files/folders (git, editor and tool settings) and upper-case notes (README.md and similar) stay out
 rsync -a ./ "$tmp/peprodev-ups/" \
   --exclude='.*' \
-  --exclude='bin' --exclude='dist' --exclude='node_modules' --exclude='*.map' \
+  --exclude='bin' --exclude='dist' --exclude='reports' --exclude='node_modules' --exclude='*.map' \
   --exclude='[A-Z]*[A-Z].md' --exclude='jsconfig.json'
 
 out="dist/peprodev-ups-$ver.zip"
