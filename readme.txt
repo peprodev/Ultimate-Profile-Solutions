@@ -169,6 +169,17 @@ Here's to many more years of innovation, freedom, and open-source collaboration 
 = 8.3.8 =
 Release date: 2026-10-01
 
+Release summary of 8.3.1 to 8.3.8 (the per-version details follow below):
+
+* Fixed: new sites started with an empty login form because no default settings were applied; sites that never saved the login settings now get sensible defaults, configured sites keep their settings exactly (8.3.1).
+* Fixed: the dashboard welcome box, stats and recent orders show from the start on new sites (8.3.5).
+* Changed: Mobile | Email switch under the Login / Register tabs, only "Lost password" under the form, and a notice when WordPress registration is closed (8.3.2).
+* Changed: Persian "ثبت نام" is written with a normal space (8.3.3).
+* Changed: more space around the modern dashboard and regular weight for its menu items (8.3.4).
+* New: Smart Button guest icon with a setting for a custom SVG/image or no icon (8.3.6).
+* New: ready color palettes on the Modern UI Design screen (8.3.7).
+* Changed: the LearnDash screen is shown only when LearnDash is active (8.3.8).
+
 * Changed: the LearnDash settings screen is shown only when LearnDash is active.
 
 = 8.3.7 =
@@ -468,7 +479,7 @@ Release date: 2026-09-27
 == Upgrade Notice ==
 
 = 8.3.8 =
-The modern order view now shows content of other plugins through the WooCommerce order hooks, and the orders list becomes cards on phones. Includes the 8.2.38/8.2.39 fixes for SMS.ir and Kavenegar.
+New sites get working default login settings; Mobile | Email switch under the login tabs; Smart Button guest icon; color palettes for the modern UI.
 
 = 8.2.5 =
 The Modern UI is now on by default, also on existing sites that did not turn it off before. Its settings moved from "Dashboard Texts" to the Login/Register and Profile screens (values are migrated). New: Sign in with Google, FarazSMS / WP SMS / Persian WooCommerce SMS gateways.

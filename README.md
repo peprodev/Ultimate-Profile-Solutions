@@ -23,7 +23,7 @@ Developed by **[Pepro Development Group](https://pepro.dev/)** / Lead Developer:
 
 ## Features
 
-- **Ajax login and registration** in a page or popup: username/password, email/password, mobile OTP and email OTP, with toast/popup notices.
+- **Ajax login and registration** in a page or popup: username/password, email/password, mobile OTP and email OTP, with toast/popup notices. New sites start with working defaults (8.3.1); with both methods enabled a Mobile | Email switch sits under the Login / Register tabs (8.3.2). The Smart Button shows a user icon for guests, customizable in Login/Register > Smart Button (8.3.6).
 - **Sign in with Google** (new in 8.2): OAuth 2.0 / OpenID Connect without an SDK, optional account creation, `[pepro-google-login]` shortcode.
 - **Unlimited registration fields**: text, number, email, mobile, reCAPTCHA, select, multiple choice, WooCommerce fields, TinyMCE editor and developer-hooked fields.
 - **Redirection rules** after login, registration and logout, per user role.
@@ -33,7 +33,7 @@ Developed by **[Pepro Development Group](https://pepro.dev/)** / Lead Developer:
 - **SMS gateways** for OTP: SMS.ir (v1, v2), FarazSMS / IranPayamak (new in 8.2), IPPanel (legacy FarazSMS API), Kavenegar, ParsGreen, the WP SMS and Persian WooCommerce SMS plugins (new in 8.2), and more through hooks.
 - **Mobile newsletter** subscription with CSV export.
 - **Verification emails** with a configurable subject (default `[site_name] | Verify Email`, "Restore default"), HTML template with **Code / Preview** tabs, placeholders, "Reset to default" and "Send test email".
-- **Modern UI Design** screen (new in 8.2.32): colors and font sizes of the modern login form and dashboard (buttons, tabs, links, sidebar menu, tables, cards, fields) with the Alwan color picker.
+- **Modern UI Design** screen (new in 8.2.32): ready color palettes (8.3.7), colors and font sizes of the modern login form and dashboard (buttons, tabs, links, sidebar menu, tables, cards, fields) with the Alwan color picker.
 - **Translate & Replace** (new in 8.2.35): change any translatable text of WordPress, LearnDash, WooCommerce or other plugins (gettext), and replace text in the HTML of post content, whole pages or WooCommerce emails; import/export as JSON.
 - **Modern UI** (new in 8.1.0, on by default since 8.2.0), see below. Since 8.3.0 the modern order view runs the WooCommerce order hooks (other plugins' licenses, players, tracking show there) and the orders list becomes cards on phones.
 - **WPML / Polylang** translation of every admin-defined front-end text (new in 8.1.0), see below.
