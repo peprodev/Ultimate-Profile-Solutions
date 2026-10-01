@@ -8,6 +8,7 @@ Developed by [Pepro Development Group](https://pepro.dev/), Lead Developer: [Ami
 <summary><strong>Version 8.x.x</strong></summary>
 &nbsp;
 
+- [Version 8.3.8](#version-838)
 - [Version 8.3.7](#version-837)
 - [Version 8.3.6](#version-836)
 - [Version 8.3.5](#version-835)
@@ -116,6 +117,10 @@ Developed by [Pepro Development Group](https://pepro.dev/), Lead Developer: [Ami
 </details>
 
 ---
+
+## Version 8.3.8
+- Release date: 2026-10-01 | 1405-07-09  [&uarr;](#table-of-contents)
+- **Changed** The LearnDash item of the admin panel is shown only when LearnDash is active (`peprodev_ui_show_learndash_screen` filter)
 
 ## Version 8.3.7
 - Release date: 2026-10-01 | 1405-07-09  [&uarr;](#table-of-contents)

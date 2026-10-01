@@ -25,6 +25,11 @@ function peprodev_ui_learndash_groups() {
 add_filter(
 	'peprocore_dashboard_nav_menuitems',
 	function ( $items ) {
+		// only with LearnDash active (filterable, e.g. to prepare the texts before activating it)
+		$active = defined( 'LEARNDASH_VERSION' ) || defined( 'LEARNDASH_LMS_PLUGIN_DIR' ) || function_exists( 'learndash_user_get_enrolled_courses' );
+		if ( ! apply_filters( 'peprodev_ui_show_learndash_screen', $active ) ) {
+			return $items;
+		}
 		$items[] = array(
 			'title'    => __( 'LearnDash', 'peprodev-ups' ),
 			'titleW'   => __( 'LearnDash settings', 'peprodev-ups' ),
