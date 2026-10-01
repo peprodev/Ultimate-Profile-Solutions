@@ -8,6 +8,7 @@ Developed by [Pepro Development Group](https://pepro.dev/), Lead Developer: [Ami
 <summary><strong>Version 8.x.x</strong></summary>
 &nbsp;
 
+- [Version 8.3.5](#version-835)
 - [Version 8.3.4](#version-834)
 - [Version 8.3.3](#version-833)
 - [Version 8.3.2](#version-832)
@@ -113,6 +114,10 @@ Developed by [Pepro Development Group](https://pepro.dev/), Lead Developer: [Ami
 </details>
 
 ---
+
+## Version 8.3.5
+- Release date: 2026-10-01 | 1405-07-09  [&uarr;](#table-of-contents)
+- **Fixed** Dashboard home was empty on new sites until the Profile settings were saved once: the welcome box, WooCommerce stats and recent orders now follow the defaults the settings screen already shows (on), so the "Hello user" welcome appears from the start
 
 ## Version 8.3.4
 - Release date: 2026-10-01 | 1405-07-09  [&uarr;](#table-of-contents)

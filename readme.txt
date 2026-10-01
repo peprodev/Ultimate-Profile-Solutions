@@ -2,8 +2,8 @@
 Contributors: amirhpcom, peprodev, blackswanlab
 Donate link: https://peprodev.com/donate/
 Tags: profile, dashboard, login-registration
-Version: 8.3.4
-Stable tag: 8.3.4
+Version: 8.3.5
+Stable tag: 8.3.5
 Requires at least: 5.0
 Tested up to: 7.1
 Requires PHP: 7.2
@@ -165,6 +165,11 @@ Your support and feedback have been key in shaping this plugin into a reliable a
 🎂 Also, a big congratulations to WordPress on its 22nd birthday 🥳🍾!
 We're proud to be part of this amazing journey with the WordPress community 💙
 Here's to many more years of innovation, freedom, and open-source collaboration 😍!
+
+= 8.3.5 =
+Release date: 2026-10-01
+
+* Fixed: the dashboard welcome box, stats and recent orders show from the start on new sites, without saving the Profile settings first.
 
 = 8.3.4 =
 Release date: 2026-10-01
@@ -447,7 +452,7 @@ Release date: 2026-09-27
 
 == Upgrade Notice ==
 
-= 8.3.4 =
+= 8.3.5 =
 The modern order view now shows content of other plugins through the WooCommerce order hooks, and the orders list becomes cards on phones. Includes the 8.2.38/8.2.39 fixes for SMS.ir and Kavenegar.
 
 = 8.2.5 =

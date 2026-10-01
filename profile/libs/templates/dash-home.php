@@ -21,7 +21,7 @@ class dash_home extends PeproDevUPS {
 
       do_action("peprofile_homedashboard__before_welcome");
 
-      if ("true" == $this->read("show_welcome")) {
+      if ("true" == $this->read("show_welcome", "true")) {
         $allowed_html = array('a' => array('href' => array(),), "div");
         echo "<div class=\"row\"><div class=\"col-lg-12 default-dash\"><div class=\"au-card recent-report\" style=''><div class=\"au-card-inner\">";
         printf(/* translators: 1: user display name 2: logout url */
@@ -47,7 +47,7 @@ class dash_home extends PeproDevUPS {
         do_action("peprofile_homedashboard__after_customtext");
       }
 
-      if ($PeproDevUPS_Profile->_wc_activated() && "true" == $this->read("woocommerce_stats")) {
+      if ($PeproDevUPS_Profile->_wc_activated() && "true" == $this->read("woocommerce_stats", "true")) {
       ?>
         <div class="row">
           <div class="col-md-12">
@@ -67,7 +67,7 @@ class dash_home extends PeproDevUPS {
       }
 
 
-      if ($PeproDevUPS_Profile->_wc_activated() && "true" == $this->read("woocommerce_orders")) {
+      if ($PeproDevUPS_Profile->_wc_activated() && "true" == $this->read("woocommerce_orders", "true")) {
       ?>
         <div class="row">
           <div class="col-lg-12">
