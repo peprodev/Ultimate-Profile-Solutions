@@ -8,6 +8,7 @@ Developed by [Pepro Development Group](https://pepro.dev/), Lead Developer: [Ami
 <summary><strong>Version 8.x.x</strong></summary>
 &nbsp;
 
+- [Version 8.3.3](#version-833)
 - [Version 8.3.2](#version-832)
 - [Version 8.3.1](#version-831)
 - [Version 8.3.0](#version-830)
@@ -111,6 +112,10 @@ Developed by [Pepro Development Group](https://pepro.dev/), Lead Developer: [Ami
 </details>
 
 ---
+
+## Version 8.3.3
+- Release date: 2026-10-01 | 1405-07-09  [&uarr;](#table-of-contents)
+- **Changed** Persian: "ثبت نام" is written with a normal space everywhere (translations and the default Persian email template), not with a zero-width non-joiner
 
 ## Version 8.3.2
 - Release date: 2026-10-01 | 1405-07-09  [&uarr;](#table-of-contents)

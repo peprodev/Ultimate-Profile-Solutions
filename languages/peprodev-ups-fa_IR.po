@@ -40,7 +40,7 @@ msgid ""
 "dashboard solution for WordPress. Includes WooCommerce, LearnDash, and SMS "
 "gateway integrations. 100% free and open-source."
 msgstr ""
-"راهکار کامل و قابل‌سفارشی‌سازی پروفایل، ورود، ثبت‌نام و پیشخوان کاربری برای "
+"راهکار کامل و قابل‌سفارشی‌سازی پروفایل، ورود، ثبت نام و پیشخوان کاربری برای "
 "وردپرس، همراه با یکپارچگی با ووکامرس، لرن‌دش و درگاه‌های پیامکی. ۱۰۰٪ رایگان و "
 "متن‌باز."
 
@@ -1709,7 +1709,7 @@ msgid ""
 "Let visitors log in or register with their Google account (OAuth 2.0 / "
 "OpenID Connect)."
 msgstr ""
-"بازدیدکنندگان بتوانند با حساب گوگل خود وارد شوند یا ثبت‌نام کنند (OAuth 2.0 / "
+"بازدیدکنندگان بتوانند با حساب گوگل خود وارد شوند یا ثبت نام کنند (OAuth 2.0 / "
 "OpenID Connect)."
 
 #: login/include/class-social-google.php:104
@@ -1718,18 +1718,18 @@ msgstr "فعال‌سازی ورود با گوگل"
 
 #: login/include/class-social-google.php:107
 msgid "Create new users when registration is open"
-msgstr "ساخت کاربر جدید وقتی ثبت‌نام باز است"
+msgstr "ساخت کاربر جدید وقتی ثبت نام باز است"
 
 #: login/include/class-social-google.php:111
 msgid "Registration is open (Settings > General > Membership)."
-msgstr "ثبت‌نام باز است (تنظیمات > عمومی > عضویت)."
+msgstr "ثبت نام باز است (تنظیمات > عمومی > عضویت)."
 
 #: login/include/class-social-google.php:111
 msgid ""
 "Registration is closed (Settings > General > Membership): only existing "
 "users can sign in with Google."
 msgstr ""
-"ثبت‌نام بسته است (تنظیمات > عمومی > عضویت): فقط کاربران موجود می‌توانند با "
+"ثبت نام بسته است (تنظیمات > عمومی > عضویت): فقط کاربران موجود می‌توانند با "
 "گوگل وارد شوند."
 
 #: login/include/class-social-google.php:116
@@ -1787,7 +1787,7 @@ msgstr ""
 
 #: login/include/class-social-google.php:149
 msgid "The button is shown under the login and register forms. Shortcode:"
-msgstr "دکمه زیر فرم‌های ورود و ثبت‌نام نمایش داده می‌شود. شورت‌کد:"
+msgstr "دکمه زیر فرم‌های ورود و ثبت نام نمایش داده می‌شود. شورت‌کد:"
 
 #: login/include/class-social-google.php:185
 msgid "or"
@@ -1817,7 +1817,7 @@ msgstr ""
 msgid ""
 "There is no account with this Google email address, and new registrations "
 "are not allowed."
-msgstr "حسابی با این ایمیل گوگل وجود ندارد و ثبت‌نام کاربر جدید مجاز نیست."
+msgstr "حسابی با این ایمیل گوگل وجود ندارد و ثبت نام کاربر جدید مجاز نیست."
 
 #: login/include/class-social-google.php:218
 msgid "Sign in with Google is not available right now."
@@ -4397,7 +4397,7 @@ msgstr "دسته بندی ووکامرس"
 
 #: profile/profile.php:724
 msgid "LearnDash Enrolled Courses"
-msgstr "دوره‎‌های ثبت‌نامی لرن دش"
+msgstr "دوره‎‌های ثبت نامی لرن دش"
 
 #: profile/profile.php:726
 msgid "LearnDash Category ID"
@@ -4461,7 +4461,7 @@ msgstr "دانلودهای ووکامرس"
 
 #: profile/profile.php:875
 msgid "Learndash Enrolled Courses"
-msgstr "دوره‎‌های ثبت‌نامی لرن دش"
+msgstr "دوره‎‌های ثبت نامی لرن دش"
 
 #: profile/profile.php:1050
 msgid "Name"
@@ -4869,7 +4869,7 @@ msgstr "ورود"
 #: ui/login/login-ui.php:26
 msgctxt "modern-ui tab"
 msgid "Register"
-msgstr "ثبت‌نام"
+msgstr "ثبت نام"
 
 #: ui/login/login-ui.php:27
 msgid "Welcome"
@@ -4885,7 +4885,7 @@ msgstr "ساخت حساب کاربری"
 
 #: ui/login/login-ui.php:30
 msgid "Sign up with your mobile number in less than a minute."
-msgstr "با شماره موبایل در کمتر از یک دقیقه ثبت‌نام کنید."
+msgstr "با شماره موبایل در کمتر از یک دقیقه ثبت نام کنید."
 
 #. translators: %s: number of digits of the verification code.
 #: ui/login/login-ui.php:33
@@ -4895,7 +4895,7 @@ msgstr "کد %s رقمی پیامک‌شده را وارد کنید."
 
 #: ui/login/login-ui.php:35
 msgid "Sign up with your email address in less than a minute."
-msgstr "در کمتر از یک دقیقه با نشانی ایمیل خود ثبت‌نام کنید."
+msgstr "در کمتر از یک دقیقه با نشانی ایمیل خود ثبت نام کنید."
 
 #: ui/login/login-ui.php:36
 msgid "Verify your email address"
@@ -4919,11 +4919,11 @@ msgstr ""
 
 #: ui/login/login-ui.php:42
 msgid "Login/Register with email"
-msgstr "ورود/ثبت‌نام با ایمیل"
+msgstr "ورود/ثبت نام با ایمیل"
 
 #: ui/login/login-ui.php:43
 msgid "Login/Register with mobile"
-msgstr "ورود/ثبت‌نام با موبایل"
+msgstr "ورود/ثبت نام با موبایل"
 
 #: ui/login/login-ui.php:44
 msgid "Mobile number"
@@ -4950,7 +4950,7 @@ msgstr "نام خانوادگی"
 
 #: ui/ui.php:160
 msgid "Modern login/register form"
-msgstr "فرم ورود/ثبت‌نام مدرن"
+msgstr "فرم ورود/ثبت نام مدرن"
 
 #: ui/ui.php:161
 msgid "Modern user dashboard"
@@ -4997,7 +4997,7 @@ msgid ""
 "You have not enrolled in any course yet. Choose one of the courses on the "
 "site."
 msgstr ""
-"هنوز در دوره‌ای ثبت‌نام نکرده‌اید. از میان دوره‌های سایت یکی را انتخاب کنید."
+"هنوز در دوره‌ای ثبت نام نکرده‌اید. از میان دوره‌های سایت یکی را انتخاب کنید."
 
 #: ui/ui.php:171
 msgid "Course card button"
@@ -5031,7 +5031,7 @@ msgstr "دوره‌های من"
 msgid ""
 "Restyled login and register form with Login/Register tabs and OTP code boxes."
 msgstr ""
-"فرم ورود و ثبت‌نام با ظاهر جدید، زبانه‌های ورود/ثبت‌نام و خانه‌های جداگانه کد "
+"فرم ورود و ثبت نام با ظاهر جدید، زبانه‌های ورود/ثبت نام و خانه‌های جداگانه کد "
 "یکبار مصرف."
 
 #: ui/ui.php:411
@@ -5090,7 +5090,7 @@ msgstr "غیرفعال"
 
 #: ui/ui.php:501
 msgid "Change it in Login/Register settings"
-msgstr "تغییر در تنظیمات ورود/ثبت‌نام"
+msgstr "تغییر در تنظیمات ورود/ثبت نام"
 
 #. translators: %s: default value of the setting.
 #: ui/ui.php:537
@@ -5500,7 +5500,7 @@ msgstr "دکمه ساده"
 #: login/include/class-activated.php
 msgctxt "smart-btn"
 msgid "Guests see a Login/Register button that opens the login popup. Logged-in users see their avatar and name, linked to the profile page."
-msgstr "مهمان‌ها دکمه ورود / ثبت‌نام را می‌بینند که پاپ‌آپ ورود را باز می‌کند. کاربرانِ واردشده تصویر و نام خود را می‌بینند که به صفحه پروفایل لینک شده است."
+msgstr "مهمان‌ها دکمه ورود / ثبت نام را می‌بینند که پاپ‌آپ ورود را باز می‌کند. کاربرانِ واردشده تصویر و نام خود را می‌بینند که به صفحه پروفایل لینک شده است."
 
 #: login/include/class-activated.php
 msgctxt "smart-btn"
@@ -5515,12 +5515,12 @@ msgstr "متن‌ها و عنوان پاپ‌آپ دلخواه؛ در loggedout_
 #: login/include/class-activated.php
 msgctxt "smart-btn"
 msgid "Open the Register form first"
-msgstr "باز شدن فرم ثبت‌نام در ابتدا"
+msgstr "باز شدن فرم ثبت نام در ابتدا"
 
 #: login/include/class-activated.php
 msgctxt "smart-btn"
 msgid "loggedout_form chooses the form the popup opens with: login, register or resetpass."
-msgstr "با loggedout_form مشخص می‌کنید پاپ‌آپ با کدام فرم باز شود: login (ورود)، register (ثبت‌نام) یا resetpass (فراموشی رمز)."
+msgstr "با loggedout_form مشخص می‌کنید پاپ‌آپ با کدام فرم باز شود: login (ورود)، register (ثبت نام) یا resetpass (فراموشی رمز)."
 
 #: login/include/class-activated.php
 msgctxt "smart-btn"
@@ -5580,7 +5580,7 @@ msgstr "عنوان پاپ‌آپ در فرم ورود."
 #: login/include/class-activated.php
 msgctxt "smart-btn"
 msgid "Popup title on the register form."
-msgstr "عنوان پاپ‌آپ در فرم ثبت‌نام."
+msgstr "عنوان پاپ‌آپ در فرم ثبت نام."
 
 #: login/include/class-activated.php
 msgctxt "smart-btn"
@@ -5645,7 +5645,7 @@ msgstr "پاپ‌آپ ورود با دکمه مخصوص خودش، بدون بخ
 #: login/include/class-activated.php
 msgctxt "smart-btn"
 msgid "Inline login/register form inside the page."
-msgstr "فرم ورود / ثبت‌نام داخل خود صفحه."
+msgstr "فرم ورود / ثبت نام داخل خود صفحه."
 
 #: login/include/class-activated.php
 msgctxt "smart-btn"
@@ -5710,17 +5710,17 @@ msgstr "پاپ‌آپ از فرم‌ها، فیلدها و روش تاییدی �
 #: login/include/class-activated.php
 msgctxt "login-section"
 msgid "Registration Fields"
-msgstr "فیلدهای ثبت‌نام"
+msgstr "فیلدهای ثبت نام"
 
 #: login/include/class-activated.php
 msgctxt "login-section"
 msgid "Turn the default fields of the registration form on or off and add your own fields."
-msgstr "فیلدهای پیش‌فرض فرم ثبت‌نام را فعال یا غیرفعال کنید و فیلدهای دلخواه خود را اضافه کنید."
+msgstr "فیلدهای پیش‌فرض فرم ثبت نام را فعال یا غیرفعال کنید و فیلدهای دلخواه خود را اضافه کنید."
 
 #: login/include/class-activated.php
 msgctxt "login-section"
 msgid "You can control the Popup/Inline login and registration form configuration from this section. Registration form fields have their own tab."
-msgstr "تنظیمات فرم ورود و ثبت‌نام پاپ‌آپ و خطی را از اینجا مدیریت کنید. فیلدهای فرم ثبت‌نام در تب جداگانه‌ای قرار دارند."
+msgstr "تنظیمات فرم ورود و ثبت نام پاپ‌آپ و خطی را از اینجا مدیریت کنید. فیلدهای فرم ثبت نام در تب جداگانه‌ای قرار دارند."
 
 #: login/include/class-activated.php
 msgid "FarazSMS pattern code is not set. Choose a pattern or switch the sending method to normal SMS."
@@ -5850,7 +5850,7 @@ msgstr "خاموش: پس‌زمینه خود قالب ورود استفاده م
 #: login/include/class-activated.php
 msgctxt "login-section"
 msgid "Turn a field on to show it in the registration form, and tick Required to make it mandatory. Locked fields depend on the registration type."
-msgstr "فیلد را روشن کنید تا در فرم ثبت‌نام نمایش داده شود و با تیک «ضروری» پر کردن آن را اجباری کنید. فیلدهای قفل‌شده به نوع ثبت‌نام بستگی دارند."
+msgstr "فیلد را روشن کنید تا در فرم ثبت نام نمایش داده شود و با تیک «ضروری» پر کردن آن را اجباری کنید. فیلدهای قفل‌شده به نوع ثبت نام بستگی دارند."
 
 #: login/include/class-activated.php
 msgctxt "login-section"
@@ -6048,7 +6048,7 @@ msgstr "دکمه‌ها"
 
 #: login/include/class-activated.php
 msgid "Login/register button, save buttons and the other main buttons of the dashboard."
-msgstr "دکمه ورود/ثبت‌نام، دکمه‌های ذخیره و دیگر دکمه‌های اصلی پیشخوان."
+msgstr "دکمه ورود/ثبت نام، دکمه‌های ذخیره و دیگر دکمه‌های اصلی پیشخوان."
 
 #: login/include/class-activated.php
 msgid "Tabs"
@@ -6056,7 +6056,7 @@ msgstr "تب‌ها"
 
 #: login/include/class-activated.php
 msgid "Login / Register tabs, address tabs and verification tabs."
-msgstr "تب‌های ورود / ثبت‌نام، تب‌های آدرس و تب‌های تأیید حساب."
+msgstr "تب‌های ورود / ثبت نام، تب‌های آدرس و تب‌های تأیید حساب."
 
 #: login/include/class-activated.php
 msgid "Text links of the forms and the dashboard."
