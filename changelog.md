@@ -8,6 +8,7 @@ Developed by [Pepro Development Group](https://pepro.dev/), Lead Developer: [Ami
 <summary><strong>Version 8.x.x</strong></summary>
 &nbsp;
 
+- [Version 8.3.4](#version-834)
 - [Version 8.3.3](#version-833)
 - [Version 8.3.2](#version-832)
 - [Version 8.3.1](#version-831)
@@ -112,6 +113,10 @@ Developed by [Pepro Development Group](https://pepro.dev/), Lead Developer: [Ami
 </details>
 
 ---
+
+## Version 8.3.4
+- Release date: 2026-10-01 | 1405-07-09  [&uarr;](#table-of-contents)
+- **Changed** Modern dashboard: space above and below the dashboard (no longer stuck to the header and footer) and regular weight for the sidebar menu items (`--mj-nav-weight` to change it)
 
 ## Version 8.3.3
 - Release date: 2026-10-01 | 1405-07-09  [&uarr;](#table-of-contents)
