@@ -154,6 +154,7 @@ foreach ($styleFiles as $style) {
           array("loggedin_class", "", _x("CSS classes of the logged-in button.", "smart-btn", "peprodev-ups")),
           array("loggedin_avatar", "yes", _x("Show the user avatar: yes or no.", "smart-btn", "peprodev-ups")),
           array("loggedin_avatar_size", "32", _x("Avatar size in pixels.", "smart-btn", "peprodev-ups")),
+          array("loggedout_icon", "", _x("Guest icon: no to hide it, or an image URL; empty uses the Guest icon setting above.", "smart-btn", "peprodev-ups")),
         );
         $smart_related = array(
           array("[loggedin]...[/loggedin]", _x("Shows the content only to logged-in users.", "smart-btn", "peprodev-ups")),
@@ -172,6 +173,24 @@ foreach ($styleFiles as $style) {
             <p class="card-category"><?php echo esc_html_x("Use this button to show login/register popup to guests and welcome logged in users", "login-section", "peprodev-ups"); ?></p>
           </div>
           <div class="card-body">
+            <?php $smart_icon_mode = (string) $this->read("smart_btn_guest_icon_mode", "default"); $smart_icon_url = (string) $this->read("smart_btn_guest_icon", ""); ?>
+            <div class="border p-3 mb-4 save_sms_settings pd-guest-icon">
+              <p class="text-bold mb-1"><?php echo esc_html_x("Guest icon", "smart-btn", "peprodev-ups"); ?></p>
+              <p class="small text-muted mb-3"><?php echo esc_html_x("Icon shown before the button text for visitors who are not logged in (logged-in users see their avatar).", "smart-btn", "peprodev-ups"); ?></p>
+              <div class="d-flex flex-wrap align-items-center" style="gap:12px">
+                <select name="smart_btn_guest_icon_mode" class="form-input" style="max-width:240px" onchange="jQuery('.pd-guest-icon-custom').toggle(this.value==='custom')">
+                  <option value="default" <?php selected($smart_icon_mode, "default"); ?>><?php echo esc_html_x("Default user icon", "smart-btn", "peprodev-ups"); ?></option>
+                  <option value="custom" <?php selected($smart_icon_mode, "custom"); ?>><?php echo esc_html_x("My own icon (SVG or image)", "smart-btn", "peprodev-ups"); ?></option>
+                  <option value="none" <?php selected($smart_icon_mode, "none"); ?>><?php echo esc_html_x("No icon", "smart-btn", "peprodev-ups"); ?></option>
+                </select>
+                <span class="pd-guest-icon-custom d-inline-flex align-items-center" style="gap:8px;<?php echo "custom" === $smart_icon_mode ? "" : "display:none!important"; ?>">
+                  <img id="smart-btn-guest-icon-preview" src="<?php echo esc_url($smart_icon_url); ?>" alt="" style="width:36px;height:36px;object-fit:contain;<?php echo "" === $smart_icon_url ? "display:none;" : ""; ?>" />
+                  <input type="text" dir="ltr" class="form-input" id="smart-btn-guest-icon" name="smart_btn_guest_icon" value="<?php echo esc_attr($smart_icon_url); ?>" placeholder="https://.../icon.svg" style="max-width:280px" />
+                  <button type="button" class="btn btn-sm btn-info m-0 mediapicker" data-ref="#smart-btn-guest-icon" data-ref4="#smart-btn-guest-icon-preview" data-title="<?php echo esc_attr_x("Guest icon", "smart-btn", "peprodev-ups"); ?>"><?php echo esc_html_x("Upload / choose", "smart-btn", "peprodev-ups"); ?></button>
+                </span>
+              </div>
+              <button class="login-section-save btn btn-success btn-primary icn-btn mt-3 mb-0" integrity="<?php echo esc_attr(wp_create_nonce('peprocorenounce')); ?>" wparam="loginregister" lparam="savelogin" dparam="" fn=""><i class='material-icons'>save</i> <?php echo esc_html_x("Save Settings", "login-section", "peprodev-ups"); ?></button>
+            </div>
             <p class="text-bold"><?php echo esc_html_x("To set-up you just need to copy shortcode below and use it in everywhere you want e.g. header.", "login-section", "peprodev-ups"); ?></p>
             <div class="row smart_btn_workspace">
               <?php foreach ($smart_samples as $n => $sample) : ?>

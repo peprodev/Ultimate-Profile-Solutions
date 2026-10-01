@@ -8,6 +8,7 @@ Developed by [Pepro Development Group](https://pepro.dev/), Lead Developer: [Ami
 <summary><strong>Version 8.x.x</strong></summary>
 &nbsp;
 
+- [Version 8.3.6](#version-836)
 - [Version 8.3.5](#version-835)
 - [Version 8.3.4](#version-834)
 - [Version 8.3.3](#version-833)
@@ -114,6 +115,10 @@ Developed by [Pepro Development Group](https://pepro.dev/), Lead Developer: [Ami
 </details>
 
 ---
+
+## Version 8.3.6
+- Release date: 2026-10-01 | 1405-07-09  [&uarr;](#table-of-contents)
+- **New** Smart Button guest icon: visitors who are not logged in see a minimal user icon before "Login/Register" (like the avatar of logged-in users). Login/Register > Smart Button has a "Guest icon" setting (default icon, own SVG/image picked from the media library, or none) and the shortcode a `loggedout_icon` attribute; administrators can upload SVG files
 
 ## Version 8.3.5
 - Release date: 2026-10-01 | 1405-07-09  [&uarr;](#table-of-contents)

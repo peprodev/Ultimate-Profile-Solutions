@@ -6360,3 +6360,38 @@ msgstr "ثبت نام در وردپرس بسته است، به همین دلیل
 msgctxt "login-section"
 msgid "Settings > General"
 msgstr "تنظیمات > عمومی"
+
+#: login/include/class-activated.php
+msgctxt "smart-btn"
+msgid "Guest icon"
+msgstr "آیکن مهمان"
+
+#: login/include/class-activated.php
+msgctxt "smart-btn"
+msgid "Icon shown before the button text for visitors who are not logged in (logged-in users see their avatar)."
+msgstr "آیکنی که برای بازدیدکنندگانِ واردنشده پیش از متن دکمه نمایش داده می‌شود (کاربران واردشده تصویر پروفایل خود را می‌بینند)."
+
+#: login/include/class-activated.php
+msgctxt "smart-btn"
+msgid "Default user icon"
+msgstr "آیکن پیش‌فرض کاربر"
+
+#: login/include/class-activated.php
+msgctxt "smart-btn"
+msgid "My own icon (SVG or image)"
+msgstr "آیکن دلخواه (SVG یا تصویر)"
+
+#: login/include/class-activated.php
+msgctxt "smart-btn"
+msgid "No icon"
+msgstr "بدون آیکن"
+
+#: login/include/class-activated.php
+msgctxt "smart-btn"
+msgid "Upload / choose"
+msgstr "بارگذاری / انتخاب"
+
+#: login/include/class-activated.php
+msgctxt "smart-btn"
+msgid "Guest icon: no to hide it, or an image URL; empty uses the Guest icon setting above."
+msgstr "آیکن مهمان: no برای پنهان کردن، یا آدرس یک تصویر؛ خالی یعنی تنظیم «آیکن مهمان» در بالا."

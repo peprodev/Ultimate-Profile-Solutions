@@ -238,6 +238,17 @@ if (!class_exists("PeproDevUPS_Login")) {
       add_shortcode("guest", array($this, "shortcode__check_loggedout"));
       add_shortcode("loggedout", array($this, "shortcode__check_loggedout"));
       add_shortcode("pepro-smart-btn", array($this, "shortcode__smart_btn"));
+      // administrators can upload SVG icons (Smart Button guest icon); shown only through <img>, which does not run scripts
+      add_filter("upload_mimes", function ($mimes) {
+        if (current_user_can("manage_options")) $mimes["svg"] = "image/svg+xml";
+        return $mimes;
+      });
+      add_filter("wp_check_filetype_and_ext", function ($data, $file, $filename, $mimes) {
+        if (current_user_can("manage_options") && "svg" === strtolower(pathinfo((string) $filename, PATHINFO_EXTENSION))) {
+          $data["ext"] = "svg"; $data["type"] = "image/svg+xml";
+        }
+        return $data;
+      }, 10, 4);
       add_shortcode("pepro-sms-subscription", array($this, "shortcode__sms_subscription"));
 
       add_action("wp_ajax_pepro_reglogin", array($this, "handel_ajax_req"));
@@ -599,6 +610,7 @@ if (!class_exists("PeproDevUPS_Login")) {
         "login_popup_title"     => $login,
         "register_popup_title"  => $register,
         "resetpass_popup_title" => $recover,
+        "loggedout_icon"        => "",
       ), $atts));
       ob_start();
       $uniqid = uniqid("peprodev-smartbtn--");
@@ -640,6 +652,8 @@ if (!class_exists("PeproDevUPS_Login")) {
         $trigger = $this->sanitize_trigger_selector($trigger);
         $trigger = !empty($trigger) ? ",$trigger" : "";
         $loggedout_text = wp_kses_post($loggedout_text);
+        $guest_icon = $this->smart_btn_guest_icon_html($loggedout_icon);
+        if ("" !== $guest_icon) $loggedout_text = $guest_icon . "<span class='peprodev-smart-btn__text'>{$loggedout_text}</span>";
         echo "[pepro-login-popup trigger='#".esc_attr($uniqid . $trigger)."' title='".esc_attr($login_popup_title)."' reg_title='".esc_attr($register_popup_title)."' reset_title='".esc_attr($resetpass_popup_title)."' active='".esc_attr($loggedout_form)."'] <a id='".esc_attr($uniqid)."' href='".esc_attr($profile_url)."' class='peprodev-ultimate-profile-solution peprodev-smart-btn logged-out ".esc_attr($loggedout_class)."'>$loggedout_text</a>";
       }
 
@@ -655,6 +669,21 @@ if (!class_exists("PeproDevUPS_Login")) {
     public function is_private_user_field($key = "") {
       $public = (array) apply_filters("peprodev_ups_public_user_fields", array("first_name", "last_name", "display_name", "nickname", "description", "user_firstname", "user_lastname", "user_nicename", "user_url"));
       return !in_array(strtolower(trim((string) $key)), $public, true);
+    }
+    /**
+     * Icon shown before the Smart Button text for guests: the built-in user icon, an image picked in
+     * Login/Register > Smart Button, or nothing. The shortcode attribute loggedout_icon="no" or an image URL wins.
+     */
+    public function smart_btn_guest_icon_html($attr = "") {
+      $attr = trim((string) $attr);
+      $mode = "" !== $attr ? (in_array(strtolower($attr), array("no", "none", "false", "0"), true) ? "none" : "custom") : (string) $this->read("smart_btn_guest_icon_mode", "default");
+      $url  = "" !== $attr ? $attr : (string) $this->read("smart_btn_guest_icon", "");
+      if ("none" === $mode) return "";
+      $style = "<style>.peprodev-smart-btn.logged-out{display:inline-flex;align-items:center;gap:.45em}.peprodev-smart-btn__icon{display:inline-flex;width:1.6em;height:1.6em;flex:none}.peprodev-smart-btn__icon svg,.peprodev-smart-btn__icon img{width:100%;height:100%;object-fit:contain;border-radius:50%}</style>";
+      if ("custom" === $mode && "" !== $url) {
+        return $style . "<span class='peprodev-smart-btn__icon' aria-hidden='true'><img src='" . esc_url($url) . "' alt='' /></span>";
+      }
+      return $style . "<span class='peprodev-smart-btn__icon' aria-hidden='true'><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'><circle cx='12' cy='12' r='10.2' opacity='.35'/><circle cx='12' cy='9.6' r='3.4'/><path d='M5.9 18.4c1.3-2.2 3.5-3.4 6.1-3.4s4.8 1.2 6.1 3.4'/></svg></span>";
     }
     public function shortcode__check_loggedin($params, $content = null) {
       if (is_user_logged_in()) {
@@ -5707,6 +5736,8 @@ HTML_PREV;
               "sms_api_key",
               "sms_api2_key",
               "auth_expire",
+              "smart_btn_guest_icon_mode",
+              "smart_btn_guest_icon",
               "sms_expiration",
               "email_expiration",
               "sms_ultrafastsend_id",

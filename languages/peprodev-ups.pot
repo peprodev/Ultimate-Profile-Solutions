@@ -6019,3 +6019,38 @@ msgstr ""
 msgctxt "login-section"
 msgid "Settings > General"
 msgstr ""
+
+#: login/include/class-activated.php
+msgctxt "smart-btn"
+msgid "Guest icon"
+msgstr ""
+
+#: login/include/class-activated.php
+msgctxt "smart-btn"
+msgid "Icon shown before the button text for visitors who are not logged in (logged-in users see their avatar)."
+msgstr ""
+
+#: login/include/class-activated.php
+msgctxt "smart-btn"
+msgid "Default user icon"
+msgstr ""
+
+#: login/include/class-activated.php
+msgctxt "smart-btn"
+msgid "My own icon (SVG or image)"
+msgstr ""
+
+#: login/include/class-activated.php
+msgctxt "smart-btn"
+msgid "No icon"
+msgstr ""
+
+#: login/include/class-activated.php
+msgctxt "smart-btn"
+msgid "Upload / choose"
+msgstr ""
+
+#: login/include/class-activated.php
+msgctxt "smart-btn"
+msgid "Guest icon: no to hide it, or an image URL; empty uses the Guest icon setting above."
+msgstr ""
