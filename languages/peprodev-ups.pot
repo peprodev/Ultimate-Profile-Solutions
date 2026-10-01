@@ -5999,3 +5999,23 @@ msgid "+ %s more item, view the order"
 msgid_plural "+ %s more items, view the order"
 msgstr[0] ""
 msgstr[1] ""
+
+#: login/include/class-activated.php
+msgctxt "modern-ui method switch"
+msgid "Mobile"
+msgstr ""
+
+#: login/include/class-activated.php
+msgctxt "modern-ui method switch"
+msgid "Email"
+msgstr ""
+
+#: login/include/class-activated.php
+msgctxt "login-section"
+msgid "Registration is closed in WordPress, so the Register tab and register forms are not shown. To allow registration, enable \"Anyone can register\" in %s."
+msgstr ""
+
+#: login/include/class-activated.php
+msgctxt "login-section"
+msgid "Settings > General"
+msgstr ""

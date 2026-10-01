@@ -6340,3 +6340,23 @@ msgid "+ %s more item, view the order"
 msgid_plural "+ %s more items, view the order"
 msgstr[0] "+ %s محصول دیگر، مشاهده سفارش"
 msgstr[1] "+ %s محصول دیگر، مشاهده سفارش"
+
+#: login/include/class-activated.php
+msgctxt "modern-ui method switch"
+msgid "Mobile"
+msgstr "موبایل"
+
+#: login/include/class-activated.php
+msgctxt "modern-ui method switch"
+msgid "Email"
+msgstr "ایمیل"
+
+#: login/include/class-activated.php
+msgctxt "login-section"
+msgid "Registration is closed in WordPress, so the Register tab and register forms are not shown. To allow registration, enable \"Anyone can register\" in %s."
+msgstr "ثبت نام در وردپرس بسته است، به همین دلیل تب ثبت نام و فرم‌های ثبت نام نمایش داده نمی‌شوند. برای باز کردن ثبت نام، گزینه «هر کسی می‌تواند نام‌نویسی کند» را در %s فعال کنید."
+
+#: login/include/class-activated.php
+msgctxt "login-section"
+msgid "Settings > General"
+msgstr "تنظیمات > عمومی"

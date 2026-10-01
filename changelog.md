@@ -8,6 +8,7 @@ Developed by [Pepro Development Group](https://pepro.dev/), Lead Developer: [Ami
 <summary><strong>Version 8.x.x</strong></summary>
 &nbsp;
 
+- [Version 8.3.2](#version-832)
 - [Version 8.3.1](#version-831)
 - [Version 8.3.0](#version-830)
 - [Version 8.2.41](#version-8241)
@@ -110,6 +111,10 @@ Developed by [Pepro Development Group](https://pepro.dev/), Lead Developer: [Ami
 </details>
 
 ---
+
+## Version 8.3.2
+- Release date: 2026-10-01 | 1405-07-09  [&uarr;](#table-of-contents)
+- **Changed** Modern login form: when both mobile and email are enabled, a "Mobile | Email" switch sits right under the Login / Register tabs instead of a link under the form, so the bottom of the form only keeps "Lost password". Login/Register settings show a notice when WordPress registration is closed (then the Register tab is not shown)
 
 ## Version 8.3.1
 - Release date: 2026-10-01 | 1405-07-09  [&uarr;](#table-of-contents)

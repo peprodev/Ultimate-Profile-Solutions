@@ -502,50 +502,55 @@
   display: none;
 }
 
-/* Mobile <-> email switch link (injected when both methods are enabled) */
+/* Mobile | Email switch under the Login/Register tabs (injected when both methods are enabled) */
 .mj-login-ui-on #pepro-profile .mj-method {
   display: flex;
-  justify-content: center;
-  margin: 1.25rem 0 0;
-  padding: 1rem 0 0;
-  border-top: 1px solid var(--mj-line);
+  gap: 4px;
+  margin: 12px auto 0;
+  padding: 4px;
+  width: fit-content;
+  border: 1px solid var(--mj-tab-track, var(--mj-line));
+  border-radius: 999px;
 }
 
 .mj-login-ui-on #pepro-profile .mj-method.is-hidden {
   display: none;
 }
 
-.mj-login-ui-on #pepro-profile .mj-method__link {
+.mj-login-ui-on #pepro-profile .mj-method__opt {
   appearance: none;
   margin: 0;
-  padding: .35rem .5rem;
+  padding: .3rem 1.1rem;
   border: 0;
-  border-radius: var(--mj-radius-sm);
+  border-radius: 999px;
   background: transparent;
   box-shadow: none;
   font: inherit;
-  font-size: var(--mj-fs-link, .95rem);
+  font-size: var(--mj-fs-link, .9rem);
   font-weight: 600;
-  line-height: 1.5;
-  color: var(--mj-link, var(--mj-primary));
+  line-height: 1.6;
+  color: var(--mj-tab-text, var(--mj-muted));
   text-transform: none;
   letter-spacing: 0;
   cursor: pointer;
+  transition: background-color .2s ease, color .2s ease;
 }
 
-.mj-login-ui-on #pepro-profile .mj-method__link:hover {
+.mj-login-ui-on #pepro-profile .mj-method__opt:hover {
   background: transparent;
-  color: var(--mj-link-hover, var(--mj-primary-hover));
-  text-decoration: underline;
-  text-underline-offset: 4px;
+  color: var(--mj-tab-active-text, var(--mj-ink));
 }
 
-.mj-login-ui-on #pepro-profile .mj-method__link:focus-visible {
+.mj-login-ui-on #pepro-profile .mj-method__opt.is-active {
+  background: var(--mj-btn-bg, var(--mj-primary));
+  color: var(--mj-btn-text, var(--mj-on-primary));
+}
+
+.mj-login-ui-on #pepro-profile .mj-method__opt:focus-visible {
   outline: 2px solid var(--mj-primary);
   outline-offset: 2px;
 }
 
-/* Popup mode */
 .mj-login-ui-on .popup-active #pepro-profile .pepro-login-reg-container {
   max-width: min(480px, calc(100vw - 2rem));
   padding: 1.75rem 1.5rem 1.5rem !important;

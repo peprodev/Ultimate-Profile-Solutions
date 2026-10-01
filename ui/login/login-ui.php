@@ -41,6 +41,8 @@ function peprodev_ui_login_strings() {
 			// Link under the form that switches between the mobile and the email forms (shown when both are enabled).
 			'switchToEmail'         => __( 'Login/Register with email', 'peprodev-ups' ),
 			'switchToMobile'        => __( 'Login/Register with mobile', 'peprodev-ups' ),
+			'viaMobile'             => _x( 'Mobile', 'modern-ui method switch', 'peprodev-ups' ),
+			'viaEmail'              => _x( 'Email', 'modern-ui method switch', 'peprodev-ups' ),
 			'mobileLabel'       => __( 'Mobile number', 'peprodev-ups' ),
 			'mobilePlaceholder' => _x( '09123456789', 'mobile number placeholder', 'peprodev-ups' ),
 			'otpLabel'          => __( 'Verification code', 'peprodev-ups' ),

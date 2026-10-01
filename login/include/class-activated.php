@@ -233,6 +233,9 @@ foreach ($styleFiles as $style) {
             <p class="card-category"><?php echo esc_html_x("You can control the Popup/Inline login and registration form configuration from this section. Registration form fields have their own tab.", "login-section", "peprodev-ups"); ?></p>
           </div>
           <div class="card-body">
+            <?php if (!get_option("users_can_register")) : ?>
+              <div class="alert alert-warning mb-3"><?php printf(esc_html_x("Registration is closed in WordPress, so the Register tab and register forms are not shown. To allow registration, enable \"Anyone can register\" in %s.", "login-section", "peprodev-ups"), "<a href='" . esc_url(admin_url("options-general.php")) . "' target='_blank' style='color:inherit;text-decoration:underline'>" . esc_html_x("Settings > General", "login-section", "peprodev-ups") . "</a>"); ?></div>
+            <?php endif; ?>
             <div class="row">
               <div class="col-lg-6 mb-3">
                 <div class="card m mb-0 h-100">

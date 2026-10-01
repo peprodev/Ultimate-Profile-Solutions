@@ -8,8 +8,8 @@
  *
  * When both the mobile and the email forms are enabled, the plugin prints a
  * `.switcher` (hidden here) and marks the container `via-sms-active` or
- * `via-email-active` following the admin's default. A link under the forms
- * clicks that switcher, so the whole widget (Login and Register tabs) moves
+ * `via-email-active` following the admin's default. A "Mobile | Email" switch
+ * under the Login/Register tabs clicks that switcher, so the whole widget moves
  * between the mobile (`form.via-sms`) and email (`form.via-email`) forms.
  */
 (function ($) {
@@ -173,17 +173,19 @@
     var $anchor = $c.children(".switcher").length ? $c.children(".switcher") : $c.children(".pepro-login-logo");
     if ($anchor.length) { $anchor.last().after($tabs, $head); } else { $c.prepend($tabs, $head); }
 
-    // Mobile <-> email switch link: only when the admin enabled both methods.
+    // Mobile | Email switch under the tabs: only when the admin enabled both methods.
     var $switcher = $c.children(".switcher");
     var $method = $();
     if ($switcher.find(".switch-mobile").length && $switcher.find(".switch-email").length) {
-      $method = $('<div class="mj-method"><button type="button" class="mj-method__link"></button></div>');
-      $c.children("form").last().after($method);
-      $method.on("click", ".mj-method__link", function (e) {
+      $method = $('<div class="mj-method" role="group"></div>')
+        .append($('<button type="button" class="mj-method__opt" data-via="sms"></button>').text(t.viaMobile || "Mobile"))
+        .append($('<button type="button" class="mj-method__opt" data-via="email"></button>').text(t.viaEmail || "Email"));
+      $tabs.after($method);
+      $method.on("click", ".mj-method__opt", function (e) {
         e.preventDefault();
-        if ($(this).is("[aria-disabled=true]")) { return; }
+        if ($(this).is("[aria-disabled=true]") || $(this).data("via") === currentVia($c)) { return; }
         var mode = currentMode($c) === "register" ? "register" : "login";
-        var target = currentVia($c) === "sms" ? "email" : "mobile";
+        var target = $(this).data("via") === "sms" ? "mobile" : "email";
         // The plugin's own switcher handler moves the container to the other method (login form).
         $switcher.find(".switch-" + target).first().trigger("click");
         if (mode === "register") { switchTo($c, "register"); }
@@ -249,10 +251,11 @@
         formMethod($c.children("form.form-register.via-sms").first(), "sms") === formMethod($c.children("form.form-register.via-email").first(), "email");
 
       if ($method.length) {
-        $method.toggleClass("is-hidden", otp || loading || sameRegister)
-          .find(".mj-method__link")
-          .text(via === "sms" ? (t.switchToEmail || "Login/Register with email") : (t.switchToMobile || "Login/Register with mobile"))
-          .attr("aria-disabled", otp || loading ? "true" : "false");
+        $method.toggleClass("is-hidden", otp || loading || sameRegister || mode === "reset")
+          .find(".mj-method__opt").each(function () {
+            var on = $(this).data("via") === via;
+            $(this).toggleClass("is-active", on).attr({ "aria-pressed": on ? "true" : "false", "aria-disabled": otp || loading ? "true" : "false" });
+          });
       }
 
       // Email variants have their own subtitle / OTP texts, falling back to the generic ones.
