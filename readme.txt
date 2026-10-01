@@ -2,8 +2,8 @@
 Contributors: amirhpcom, peprodev, blackswanlab
 Donate link: https://peprodev.com/donate/
 Tags: profile, dashboard, login-registration
-Version: 8.3.6
-Stable tag: 8.3.6
+Version: 8.3.7
+Stable tag: 8.3.7
 Requires at least: 5.0
 Tested up to: 7.1
 Requires PHP: 7.2
@@ -165,6 +165,11 @@ Your support and feedback have been key in shaping this plugin into a reliable a
 🎂 Also, a big congratulations to WordPress on its 22nd birthday 🥳🍾!
 We're proud to be part of this amazing journey with the WordPress community 💙
 Here's to many more years of innovation, freedom, and open-source collaboration 😍!
+
+= 8.3.7 =
+Release date: 2026-10-01
+
+* New: ready color palettes on the Modern UI Design screen; pick one, adjust any color, save.
 
 = 8.3.6 =
 Release date: 2026-10-01
@@ -457,7 +462,7 @@ Release date: 2026-09-27
 
 == Upgrade Notice ==
 
-= 8.3.6 =
+= 8.3.7 =
 The modern order view now shows content of other plugins through the WooCommerce order hooks, and the orders list becomes cards on phones. Includes the 8.2.38/8.2.39 fixes for SMS.ir and Kavenegar.
 
 = 8.2.5 =

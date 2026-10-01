@@ -6054,3 +6054,43 @@ msgstr ""
 msgctxt "smart-btn"
 msgid "Guest icon: no to hide it, or an image URL; empty uses the Guest icon setting above."
 msgstr ""
+
+#: login/include/class-activated.php
+msgid "Teal (default)"
+msgstr ""
+
+#: login/include/class-activated.php
+msgid "Orange"
+msgstr ""
+
+#: login/include/class-activated.php
+msgid "Blue"
+msgstr ""
+
+#: login/include/class-activated.php
+msgid "Purple"
+msgstr ""
+
+#: login/include/class-activated.php
+msgid "Green"
+msgstr ""
+
+#: login/include/class-activated.php
+msgid "Rose"
+msgstr ""
+
+#: login/include/class-activated.php
+msgid "Dark slate"
+msgstr ""
+
+#: login/include/class-activated.php
+msgid "Color palettes"
+msgstr ""
+
+#: login/include/class-activated.php
+msgid "Choose a palette to fill all colors below, then change any color you like and save."
+msgstr ""
+
+#: login/include/class-activated.php
+msgid "Palette applied. Change any color if you like, then save."
+msgstr ""

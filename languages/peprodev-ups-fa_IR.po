@@ -6395,3 +6395,43 @@ msgstr "بارگذاری / انتخاب"
 msgctxt "smart-btn"
 msgid "Guest icon: no to hide it, or an image URL; empty uses the Guest icon setting above."
 msgstr "آیکن مهمان: no برای پنهان کردن، یا آدرس یک تصویر؛ خالی یعنی تنظیم «آیکن مهمان» در بالا."
+
+#: login/include/class-activated.php
+msgid "Teal (default)"
+msgstr "سبزآبی (پیش‌فرض)"
+
+#: login/include/class-activated.php
+msgid "Orange"
+msgstr "نارنجی"
+
+#: login/include/class-activated.php
+msgid "Blue"
+msgstr "آبی"
+
+#: login/include/class-activated.php
+msgid "Purple"
+msgstr "بنفش"
+
+#: login/include/class-activated.php
+msgid "Green"
+msgstr "سبز"
+
+#: login/include/class-activated.php
+msgid "Rose"
+msgstr "صورتی"
+
+#: login/include/class-activated.php
+msgid "Dark slate"
+msgstr "سرمه‌ای تیره"
+
+#: login/include/class-activated.php
+msgid "Color palettes"
+msgstr "پالت‌های رنگی"
+
+#: login/include/class-activated.php
+msgid "Choose a palette to fill all colors below, then change any color you like and save."
+msgstr "یک پالت انتخاب کنید تا همه رنگ‌های پایین پر شوند، بعد هر رنگی را که خواستید تغییر دهید و ذخیره کنید."
+
+#: login/include/class-activated.php
+msgid "Palette applied. Change any color if you like, then save."
+msgstr "پالت اعمال شد. اگر خواستید رنگ‌ها را تغییر دهید، سپس ذخیره کنید."
