@@ -3,7 +3,7 @@
 Profile builder, user dashboard and OTP/SMS/Google login and registration for WordPress, with WooCommerce, LearnDash and WPML support. Free and open source (GPLv2 or later).
 
 [![WordPress.org](https://img.shields.io/badge/WordPress.org-peprodev--ups-21759b)](https://wordpress.org/plugins/peprodev-ups/)
-![Version](https://img.shields.io/badge/version-8.3.8-blue)
+![Version](https://img.shields.io/badge/version-8.3.9-blue)
 ![WordPress](https://img.shields.io/badge/WordPress-5.0%2B%20%7C%20tested%207.1-21759b)
 ![PHP](https://img.shields.io/badge/PHP-7.2%2B-777bb4)
 ![License](https://img.shields.io/badge/license-GPLv2%2B-green)
@@ -15,7 +15,7 @@ Developed by **[Pepro Development Group](https://pepro.dev/)** / Lead Developer:
 
 | | |
 |--|--|
-| **Stable version** | 8.3.8 |
+| **Stable version** | 8.3.9 |
 | **Requires WordPress** | 5.0 or later (tested up to 7.1) |
 | **Requires PHP** | 7.2 or later |
 | **WooCommerce** | optional, tested up to 9.8 |
@@ -30,7 +30,7 @@ Developed by **[Pepro Development Group](https://pepro.dev/)** / Lead Developer:
 - **Login hardening and branding**: change the login address, hide `wp-login.php`, theme the WordPress login screen with a built-in CSS editor.
 - **User dashboard** with unlimited custom sections (each with its own CSS/JS), role or LearnDash course based access rules, WooCommerce orders, downloads and addresses.
 - **Notifications and announcements** from admin to selected or all users.
-- **SMS gateways** for OTP: SMS.ir (v1, v2), FarazSMS / IranPayamak (new in 8.2), IPPanel (legacy FarazSMS API), Kavenegar, ParsGreen, the WP SMS and Persian WooCommerce SMS plugins (new in 8.2), and more through hooks.
+- **SMS gateways** for OTP: SMS.ir (v1, v2), FarazSMS / IranPayamak (new in 8.2), IPPanel NEW (Edge API with an access key, pattern and normal SMS, new in 8.3.9), IPPanel (legacy FarazSMS API), Kavenegar, ParsGreen, the WP SMS and Persian WooCommerce SMS plugins (new in 8.2), and more through hooks.
 - **Mobile newsletter** subscription with CSV export.
 - **Verification emails** with a configurable subject (default `[site_name] | Verify Email`, "Restore default"), HTML template with **Code / Preview** tabs, placeholders, "Reset to default" and "Send test email".
 - **Modern UI Design** screen (new in 8.2.32): ready color palettes (8.3.7), colors and font sizes of the modern login form and dashboard (buttons, tabs, links, sidebar menu, tables, cards, fields) with the Alwan color picker.

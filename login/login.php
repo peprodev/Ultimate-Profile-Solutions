@@ -468,6 +468,7 @@ if (!class_exists("PeproDevUPS_Login")) {
       require_once plugin_dir_path(__FILE__) . "include/class-sms-green.php";
       require_once plugin_dir_path(__FILE__) . "include/abstract-sms-gateway.php";
       require_once plugin_dir_path(__FILE__) . "include/class-sms-farazsms.php";
+      require_once plugin_dir_path(__FILE__) . "include/class-sms-ippanel-new.php";
       require_once plugin_dir_path(__FILE__) . "include/class-sms-wpsms.php";
       require_once plugin_dir_path(__FILE__) . "include/class-sms-pwsms.php";
       require_once plugin_dir_path(__FILE__) . "include/class-social-google.php";

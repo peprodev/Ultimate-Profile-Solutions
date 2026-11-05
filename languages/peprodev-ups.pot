@@ -6094,3 +6094,51 @@ msgstr ""
 #: login/include/class-activated.php
 msgid "Palette applied. Change any color if you like, then save."
 msgstr ""
+
+msgctxt "gateway"
+msgid "IPPanel NEW"
+msgstr ""
+
+#, php-format
+msgid "Invalid response from IPPanel (HTTP %s)."
+msgstr ""
+
+#, php-format
+msgid "IPPanel request failed (HTTP %s)."
+msgstr ""
+
+msgid "IPPanel access key is not configured."
+msgstr ""
+
+msgid "IPPanel sender number is not configured."
+msgstr ""
+
+msgid "IPPanel pattern code is not set. Choose a pattern or switch the sending method to normal SMS."
+msgstr ""
+
+msgid "Enter the IPPanel access key first."
+msgstr ""
+
+msgid "The pattern text must contain %code%."
+msgstr ""
+
+msgid "Pattern created. It may need approval by IPPanel before use."
+msgstr ""
+
+msgid "IPPanel NEW Setting"
+msgstr ""
+
+msgid "Access key (API key)"
+msgstr ""
+
+msgid "Create it in your IPPanel user panel: Developers > Access Keys."
+msgstr ""
+
+msgid "Pattern: a template approved in your IPPanel panel. Normal SMS: the message text below, sent from the sender number."
+msgstr ""
+
+msgid "Enter the access key and click Reload to choose from your approved patterns."
+msgstr ""
+
+msgid "No pattern yet? Write the text here and send it to IPPanel. Use %code% for the code. New patterns are reviewed by IPPanel before they can be used; then choose it above."
+msgstr ""

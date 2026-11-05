@@ -8,6 +8,7 @@ Developed by [Pepro Development Group](https://pepro.dev/), Lead Developer: [Ami
 <summary><strong>Version 8.x.x</strong></summary>
 &nbsp;
 
+- [Version 8.3.9](#version-839)
 - [Version 8.3.8](#version-838)
 - [Version 8.3.7](#version-837)
 - [Version 8.3.6](#version-836)
@@ -117,6 +118,10 @@ Developed by [Pepro Development Group](https://pepro.dev/), Lead Developer: [Ami
 </details>
 
 ---
+
+## Version 8.3.9
+- Release date: 2026-11-05 | 1405-08-14  [&uarr;](#table-of-contents)
+- **New** IPPanel NEW SMS gateway (`ippanel_new`) on the IPPanel Edge API (`https://edge.ippanel.com/v1`): OTP by pattern or normal SMS, numbers in E.164, sender and approved pattern lists, account credit and creating an OTP pattern from the settings. The legacy IPPanel gateways keep their ids and settings
 
 ## Version 8.3.8
 - Release date: 2026-10-01 | 1405-07-09  [&uarr;](#table-of-contents)

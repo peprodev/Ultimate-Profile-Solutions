@@ -2,8 +2,8 @@
 Contributors: amirhpcom, peprodev, blackswanlab
 Donate link: https://peprodev.com/donate/
 Tags: profile, dashboard, login-registration
-Version: 8.3.8
-Stable tag: 8.3.8
+Version: 8.3.9
+Stable tag: 8.3.9
 Requires at least: 5.0
 Tested up to: 7.1
 Requires PHP: 7.2
@@ -71,7 +71,7 @@ Your support and feedback have been key in shaping this plugin into a reliable a
 * Add reCAPTCHA for enhanced security
 * Mobile OTP-based subscription list for users
 * Modify default WordPress login design and behavior
-* SMS Providers: SMS.ir (v1, v2), FarazSMS / IranPayamak (Normal, Pattern), IPPanel (Normal, Pattern), Kavehnegar (Normal, Pattern), ParsGreen, and any provider of the WP SMS or Persian WooCommerce SMS plugins, with options to add more using hooks
+* SMS Providers: SMS.ir (v1, v2), FarazSMS / IranPayamak (Normal, Pattern), IPPanel NEW (Normal, Pattern), IPPanel legacy API (Normal, Pattern), Kavehnegar (Normal, Pattern), ParsGreen, and any provider of the WP SMS or Persian WooCommerce SMS plugins, with options to add more using hooks
 * Sign in with Google (OAuth 2.0 / OpenID Connect) with optional account creation
 * Modern UI Design screen: colors and font sizes of the modern login form and user dashboard
 * Translate & Replace: change any text of WordPress, LearnDash, WooCommerce or other plugins, and replace text in page HTML or WooCommerce emails
@@ -165,6 +165,11 @@ Your support and feedback have been key in shaping this plugin into a reliable a
 🎂 Also, a big congratulations to WordPress on its 22nd birthday 🥳🍾!
 We're proud to be part of this amazing journey with the WordPress community 💙
 Here's to many more years of innovation, freedom, and open-source collaboration 😍!
+
+= 8.3.9 =
+Release date: 2026-11-05
+
+* New: IPPanel NEW SMS gateway on the IPPanel Edge API (edge.ippanel.com) with an access key: OTP by pattern or normal SMS, sender number and approved pattern lists, account credit, and creating an OTP pattern from the settings.
 
 = 8.3.8 =
 Release date: 2026-10-01
@@ -477,6 +482,9 @@ Release date: 2026-09-27
 - 🐞 Fixed LearnDash issue with incorrect date display
 
 == Upgrade Notice ==
+
+= 8.3.9 =
+New IPPanel NEW SMS gateway on the IPPanel Edge API.
 
 = 8.3.8 =
 New sites get working default login settings; Mobile | Email switch under the login tabs; Smart Button guest icon; color palettes for the modern UI.

@@ -6435,3 +6435,51 @@ msgstr "یک پالت انتخاب کنید تا همه رنگ‌های پایی
 #: login/include/class-activated.php
 msgid "Palette applied. Change any color if you like, then save."
 msgstr "پالت اعمال شد. اگر خواستید رنگ‌ها را تغییر دهید، سپس ذخیره کنید."
+
+msgctxt "gateway"
+msgid "IPPanel NEW"
+msgstr "آی‌پی‌پنل جدید"
+
+#, php-format
+msgid "Invalid response from IPPanel (HTTP %s)."
+msgstr "پاسخ نامعتبر از آی‌پی‌پنل (HTTP %s)."
+
+#, php-format
+msgid "IPPanel request failed (HTTP %s)."
+msgstr "درخواست به آی‌پی‌پنل انجام نشد (HTTP %s)."
+
+msgid "IPPanel access key is not configured."
+msgstr "کلید دسترسی آی‌پی‌پنل تنظیم نشده است."
+
+msgid "IPPanel sender number is not configured."
+msgstr "شماره فرستنده آی‌پی‌پنل تنظیم نشده است."
+
+msgid "IPPanel pattern code is not set. Choose a pattern or switch the sending method to normal SMS."
+msgstr "کد پترن آی‌پی‌پنل تنظیم نشده است. یک پترن انتخاب کنید یا روش ارسال را به پیامک عادی تغییر دهید."
+
+msgid "Enter the IPPanel access key first."
+msgstr "ابتدا کلید دسترسی آی‌پی‌پنل را وارد کنید."
+
+msgid "The pattern text must contain %code%."
+msgstr "متن پترن باید شامل %code% باشد."
+
+msgid "Pattern created. It may need approval by IPPanel before use."
+msgstr "پترن ساخته شد. ممکن است پیش از استفاده نیاز به تأیید آی‌پی‌پنل داشته باشد."
+
+msgid "IPPanel NEW Setting"
+msgstr "تنظیمات آی‌پی‌پنل جدید"
+
+msgid "Access key (API key)"
+msgstr "کلید دسترسی (API Key)"
+
+msgid "Create it in your IPPanel user panel: Developers > Access Keys."
+msgstr "آن را در پنل کاربری آی‌پی‌پنل بسازید: توسعه‌دهندگان > کلیدهای دسترسی."
+
+msgid "Pattern: a template approved in your IPPanel panel. Normal SMS: the message text below, sent from the sender number."
+msgstr "پترن: قالبی که در پنل آی‌پی‌پنل تأیید شده است. پیامک عادی: متن پیام زیر که از شماره فرستنده ارسال می‌شود."
+
+msgid "Enter the access key and click Reload to choose from your approved patterns."
+msgstr "کلید دسترسی را وارد کنید و روی بارگذاری مجدد بزنید تا از پترن‌های تأییدشده انتخاب کنید."
+
+msgid "No pattern yet? Write the text here and send it to IPPanel. Use %code% for the code. New patterns are reviewed by IPPanel before they can be used; then choose it above."
+msgstr "هنوز پترن ندارید؟ متن را اینجا بنویسید و برای آی‌پی‌پنل بفرستید. برای کد از %code% استفاده کنید. پترن‌های جدید پیش از استفاده توسط آی‌پی‌پنل بررسی می‌شوند؛ سپس آن را در بالا انتخاب کنید."
