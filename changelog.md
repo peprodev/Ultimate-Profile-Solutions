@@ -8,6 +8,7 @@ Developed by [Pepro Development Group](https://pepro.dev/), Lead Developer: [Ami
 <summary><strong>Version 8.x.x</strong></summary>
 &nbsp;
 
+- [Version 8.3.17](#version-8317)
 - [Version 8.3.16](#version-8316)
 - [Version 8.3.15](#version-8315)
 - [Version 8.3.14](#version-8314)
@@ -125,6 +126,10 @@ Developed by [Pepro Development Group](https://pepro.dev/), Lead Developer: [Ami
 </details>
 
 ---
+
+## Version 8.3.17
+- Release date: 2026-11-05 | 1405-08-14  [&uarr;](#table-of-contents)
+- Security: the username value from the address bar can no longer run shortcodes in the login form.
 
 ## Version 8.3.16
 - Release date: 2026-11-05 | 1405-08-14  [&uarr;](#table-of-contents)

@@ -2,8 +2,8 @@
 Contributors: amirhpcom, peprodev, blackswanlab
 Donate link: https://peprodev.com/donate/
 Tags: profile, dashboard, login-registration
-Version: 8.3.16
-Stable tag: 8.3.16
+Version: 8.3.17
+Stable tag: 8.3.17
 Requires at least: 5.0
 Tested up to: 7.1
 Requires PHP: 7.2
@@ -165,6 +165,11 @@ Your support and feedback have been key in shaping this plugin into a reliable a
 🎂 Also, a big congratulations to WordPress on its 22nd birthday 🥳🍾!
 We're proud to be part of this amazing journey with the WordPress community 💙
 Here's to many more years of innovation, freedom, and open-source collaboration 😍!
+
+= 8.3.17 =
+Release date: 2026-11-05
+
+* Security: the username value from the address bar can no longer run shortcodes in the login form.
 
 = 8.3.16 =
 Release date: 2026-11-05
@@ -519,6 +524,9 @@ Release date: 2026-09-27
 - 🐞 Fixed LearnDash issue with incorrect date display
 
 == Upgrade Notice ==
+
+= 8.3.17 =
+Security: the login form no longer runs shortcodes from the address bar.
 
 = 8.3.16 =
 Security: changing a mobile or email now needs verification, and Google sign-in won't link to an unverified changed email.
