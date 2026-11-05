@@ -204,6 +204,13 @@ if (!class_exists("PeproDevUPS_Profile")) {
     public function learndash_focus_header_logo_url($type, $course_id, $user_id) {
       return $this->get_profile_page(["section" => "courses"]);
     }
+    /** One CSV cell: visitor text must never run as a spreadsheet formula, phone numbers stay as they are. */
+    protected function csv_cell($cell, $delimiter = ",") {
+      $cell = (string) $cell;
+      if (preg_match('/^[=+\-@\t\r]/', $cell) && !preg_match('/^\+?[0-9]+$/', $cell)) $cell = "'" . $cell;
+      if (false !== strpbrk($cell, $delimiter . "\"\r\n")) $cell = '"' . str_replace('"', '""', $cell) . '"';
+      return $cell;
+    }
     public function ExportFileAsExcel($records = array(), $delimiter = ",") {
       if (!empty($records)) {
         $heading = false;
@@ -212,7 +219,9 @@ if (!class_exists("PeproDevUPS_Profile")) {
             echo implode($delimiter, array_keys($row)) . "\n";
             $heading = true;
           }
-          echo implode($delimiter, array_values($row)) . "\n";
+          echo implode($delimiter, array_map(function ($cell) use ($delimiter) {
+            return $this->csv_cell($cell, $delimiter);
+          }, array_values($row))) . "\n";
         }
         exit;
       }
