@@ -3,7 +3,7 @@
 Profile builder, user dashboard and OTP/SMS/Google login and registration for WordPress, with WooCommerce, LearnDash and WPML support. Free and open source (GPLv2 or later).
 
 [![WordPress.org](https://img.shields.io/badge/WordPress.org-peprodev--ups-21759b)](https://wordpress.org/plugins/peprodev-ups/)
-![Version](https://img.shields.io/badge/version-8.3.19-blue)
+![Version](https://img.shields.io/badge/version-8.3.20-blue)
 ![WordPress](https://img.shields.io/badge/WordPress-5.0%2B%20%7C%20tested%207.1-21759b)
 ![PHP](https://img.shields.io/badge/PHP-7.2%2B-777bb4)
 ![License](https://img.shields.io/badge/license-GPLv2%2B-green)
@@ -15,7 +15,7 @@ Developed by **[Pepro Development Group](https://pepro.dev/)** / Lead Developer:
 
 | | |
 |--|--|
-| **Stable version** | 8.3.19 |
+| **Stable version** | 8.3.20 |
 | **Requires WordPress** | 5.0 or later (tested up to 7.1) |
 | **Requires PHP** | 7.2 or later |
 | **WooCommerce** | optional, tested up to 9.8 |
@@ -248,6 +248,22 @@ See [changelog.md](changelog.md) for the full history.
 Fork the [GitHub repository](https://github.com/peprodev/Ultimate-Profile-Solutions) and open a pull request. Please report security issues privately through Patchstack or [support@pepro.dev](mailto:support@pepro.dev) rather than in public issues.
 
 ### Security fixes
+
+**8.3.11 to 8.3.19: checked with Cloudflare's [security-audit skill](https://github.com/cloudflare/security-audit-skill).** This was a quick, partial source review, not a full audit and not a review by Cloudflare. The dashboard, orders, gateways, shortcodes and Google sign-in were reviewed. The login, OTP and registration flow has no result yet, and client-side scripts, LearnDash views and some admin panels were not reviewed. Fixed from this check:
+
+| Version | Fixed |
+|--|--|
+| 8.3.11 | IPPanel NEW and FarazSMS do not follow redirects with the API key |
+| 8.3.12 | Orders open only for the account that placed them or a shop manager, no longer on a billing email match |
+| 8.3.13 | Reflected XSS in the dashboard `section` value and the admin section search |
+| 8.3.14 | Private notifications can't be read by marking their ID as read; announcement group, course and role limits apply |
+| 8.3.15 | Subscriber CSV export neutralizes spreadsheet formulas |
+| 8.3.16 | Mobile and email changes need proof; a mobile code works only for the number it was sent to; Google sign-in won't link to a changed, unverified email |
+| 8.3.17 | The `username` address bar value can't run shortcodes in the login form |
+| 8.3.18 | `[profile-wc-orders]` and the stats shortcode show nothing to logged-out visitors |
+| 8.3.19 | Hidden login uses the same action as WordPress; Kavenegar uses verified HTTPS |
+
+Still open: the Faraz pattern path and Pars Green send without verified HTTPS.
 
 **8.2.29: CVE-2026-4791 (CVSS 6.4, stored XSS, Contributor+)** and a review of every shortcode for the same class of issue. Shortcode attributes are written by any post author, and WordPress unescapes `\x3c`-style sequences in them after kses has cleaned the post, so every attribute is now escaped or filtered where it is printed:
 

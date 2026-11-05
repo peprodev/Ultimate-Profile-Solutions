@@ -8,6 +8,7 @@ Developed by [Pepro Development Group](https://pepro.dev/), Lead Developer: [Ami
 <summary><strong>Version 8.x.x</strong></summary>
 &nbsp;
 
+- [Version 8.3.20](#version-8320)
 - [Version 8.3.19](#version-8319)
 - [Version 8.3.18](#version-8318)
 - [Version 8.3.17](#version-8317)
@@ -128,6 +129,10 @@ Developed by [Pepro Development Group](https://pepro.dev/), Lead Developer: [Ami
 </details>
 
 ---
+
+## Version 8.3.20
+- Release date: 2026-11-05 | 1405-08-14  [&uarr;](#table-of-contents)
+- Docs: security check note and the release summary of 8.3.9 to 8.3.20.
 
 ## Version 8.3.19
 - Release date: 2026-11-05 | 1405-08-14  [&uarr;](#table-of-contents)

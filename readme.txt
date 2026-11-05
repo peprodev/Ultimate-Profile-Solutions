@@ -2,8 +2,8 @@
 Contributors: amirhpcom, peprodev, blackswanlab
 Donate link: https://peprodev.com/donate/
 Tags: profile, dashboard, login-registration
-Version: 8.3.19
-Stable tag: 8.3.19
+Version: 8.3.20
+Stable tag: 8.3.20
 Requires at least: 5.0
 Tested up to: 7.1
 Requires PHP: 7.2
@@ -111,6 +111,8 @@ PeproDev is not liable for any data breaches, hacks, or other security-related i
 == Security and Bug Reporting ==
 Our plugin is submitted through Patchstack, and any bugs or security vulnerabilities are promptly addressed. Please report any issues through our GitHub repository or contact us directly.
 
+Security check: versions 8.3.11 to 8.3.19 include fixes from a quick, partial source review made with Cloudflare's security-audit skill (https://github.com/cloudflare/security-audit-skill). It is not a full audit and not a review by Cloudflare, and the login, OTP and registration flow has no result yet.
+
 Security fixes: 8.2.29 fixes CVE-2026-4791 (stored cross-site scripting through the `[logout-url]` shortcode attributes, Contributor and above) and the same kind of issue in the other shortcodes after a full review: attributes of `[pepro-login-popup]`, `[pepro-login-form]`, `[pepro-smart-btn]`, `[pepro-profile-url]`, `[user]`, `[profile-card-1..4]`, `[profile-ld-enrolled]`, `[profile-wc-orders]` and `[pepro-sms-subscription]` are escaped or filtered, and `[user meta=""]` only prints public profile fields. Please update.
 
 == Customization Services ==
@@ -165,6 +167,18 @@ Your support and feedback have been key in shaping this plugin into a reliable a
 🎂 Also, a big congratulations to WordPress on its 22nd birthday 🥳🍾!
 We're proud to be part of this amazing journey with the WordPress community 💙
 Here's to many more years of innovation, freedom, and open-source collaboration 😍!
+
+= 8.3.20 =
+Release date: 2026-11-05
+
+Release summary of 8.3.9 to 8.3.20 (the per-version details follow below):
+
+* New: IPPanel NEW SMS gateway on the IPPanel Edge API, with pattern and plain sending (8.3.9).
+* Changed: the modern order view follows the WooCommerce hook order, lets other plugins change or add content, and shows no empty box for an empty hook (8.3.10).
+* Security: fixes from a quick, partial source review with Cloudflare's security-audit skill (8.3.11 to 8.3.19). See Security and Bug Reporting.
+* Changed: orders no longer open on a billing email match, announcement limits now apply, and a mobile or email change needs verification again.
+
+* Docs: security check note and the release summary of 8.3.9 to 8.3.20.
 
 = 8.3.19 =
 Release date: 2026-11-05
@@ -534,6 +548,9 @@ Release date: 2026-09-27
 - 🐞 Fixed LearnDash issue with incorrect date display
 
 == Upgrade Notice ==
+
+= 8.3.20 =
+New IPPanel NEW gateway, order view that follows the WooCommerce hooks, and a batch of security fixes. Please update.
 
 = 8.3.19 =
 Security: hidden login check tightened, and Kavenegar now uses verified HTTPS.
