@@ -2103,6 +2103,32 @@ a.mj-continue__cta {
   border-top: 1px dashed var(--mj-table-border, var(--mj-line));
 }
 
+.mj-profile-ui-on .mj-order__hooks--items-before {
+  margin-bottom: 18px;
+}
+
+.mj-profile-ui-on .mj-order__hooks--items-after {
+  margin-top: 18px;
+}
+
+.mj-profile-ui-on .mj-order__hooks--address-billing,
+.mj-profile-ui-on .mj-order__hooks--address-shipping {
+  margin-top: 12px;
+}
+
+.mj-profile-ui-on .mj-order__hook-table {
+  width: 100%;
+}
+
+.mj-profile-ui-on .mj-order__purchase-note {
+  margin-top: 8px;
+  font-size: .875em;
+}
+
+.mj-profile-ui-on .mj-order__purchase-note > :last-child {
+  margin-bottom: 0;
+}
+
 .mj-profile-ui-on .mj-order__hooks :is(img, video, iframe) {
   max-width: 100%;
 }

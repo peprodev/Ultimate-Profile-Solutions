@@ -40,30 +40,63 @@ $mj_billing = $mj_order->get_formatted_billing_address();
 $mj_ship    = $mj_order->needs_shipping_address() ? $mj_order->get_formatted_shipping_address() : '';
 
 /**
- * Output of WooCommerce order hooks, so plugins that add content to the order view
- * (licenses, download keys, players, tracking, ...) show it here too. WooCommerce's own
- * order table is left out of "woocommerce_view_order" because this view draws its own.
+ * Output of a WooCommerce order hook, so plugins that add content to the order view (licenses,
+ * download keys, players, tracking, ...) show it here too.
  *
  * @param string $hook Action name.
  * @param array  $args Arguments.
  * @return string
  */
-$mj_hook_html = function ( $hook, array $args ) {
-	$table = 'woocommerce_view_order' === $hook ? has_action( $hook, 'woocommerce_order_details_table' ) : false;
-	if ( false !== $table ) {
-		remove_action( $hook, 'woocommerce_order_details_table', $table );
-	}
+$mj_hook = function ( $hook, array $args ) {
 	ob_start();
 	do_action_ref_array( $hook, $args );
-	$html = (string) ob_get_clean();
-	if ( false !== $table ) {
-		add_action( $hook, 'woocommerce_order_details_table', $table );
-	}
-	return trim( $html );
+	return (string) ob_get_clean();
 };
-$mj_before = $mj_hook_html( 'woocommerce_view_order', array( $mj_order->get_id() ) ) . $mj_hook_html( 'woocommerce_order_details_before_order_table', array( $mj_order ) );
-$mj_after  = $mj_hook_html( 'woocommerce_order_details_after_order_table', array( $mj_order ) ) . $mj_hook_html( 'woocommerce_after_order_details', array( $mj_order ) );
-$mj_cust   = $mj_hook_html( 'woocommerce_order_details_after_customer_details', array( $mj_order ) );
+
+/**
+ * Prints what a hook produced. Nothing is printed for an empty hook, and output with nothing to
+ * see (a script, a style, a comment) is printed without a box, so it still works but leaves no
+ * empty box behind.
+ *
+ * @param string $html     Output of the hook.
+ * @param string $hook     Action name.
+ * @param string $position Place in the order view, also the class suffix of the box.
+ * @param bool   $card     Whether the box is a card of its own.
+ */
+$mj_box = function ( $html, $hook, $position, $card = true ) use ( $mj_order ) {
+	/**
+	 * Output of an order hook in the modern order view.
+	 *
+	 * @param string   $html     Output of the hook.
+	 * @param string   $hook     Action name.
+	 * @param WC_Order $order    Order.
+	 * @param string   $position Place in the order view.
+	 */
+	$html = trim( (string) apply_filters( 'peprodev_ui_order_hook_html', trim( (string) $html ), $hook, $mj_order, $position ) );
+	if ( '' === $html ) {
+		return;
+	}
+	// rows of the "..._order_table_items" hooks are written for WooCommerce's table
+	if ( false !== stripos( $html, '<tr' ) && false === stripos( $html, '<table' ) ) {
+		$html = '<table class="shop_table mj-order__hook-table"><tbody>' . $html . '</tbody></table>';
+	}
+	/**
+	 * Whether the output of an order hook needs a box.
+	 *
+	 * @param bool     $visible  Whether it has something to see.
+	 * @param string   $html     Output of the hook.
+	 * @param string   $hook     Action name.
+	 * @param WC_Order $order    Order.
+	 * @param string   $position Place in the order view.
+	 */
+	if ( ! apply_filters( 'peprodev_ui_order_hook_has_content', peprodev_ui_html_has_content( $html ), $html, $hook, $mj_order, $position ) ) {
+		echo $html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- output of other plugins' order hooks
+		return;
+	}
+	$tag   = $card ? 'section' : 'div';
+	$class = ( $card ? 'mj-card ' : '' ) . 'mj-order__hooks mj-order__hooks--' . sanitize_html_class( $position ) . ' woocommerce';
+	echo '<' . $tag . ' class="' . esc_attr( $class ) . '">' . $html . '</' . $tag . '>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- output of other plugins' order hooks
+};
 ?>
 <div class="mj-order">
 	<a class="mj-back" href="<?php echo esc_url( $mj_back ); ?>">
@@ -101,100 +134,6 @@ $mj_cust   = $mj_hook_html( 'woocommerce_order_details_after_customer_details', 
 		<?php endif; ?>
 	</section>
 
-	<?php if ( '' !== $mj_before ) : ?>
-		<section class="mj-card mj-order__hooks mj-order__hooks--before woocommerce"><?php echo $mj_before; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- output of other plugins' order hooks ?></section>
-	<?php endif; ?>
-
-	<section class="mj-card">
-		<header class="mj-card__head">
-			<h4 class="mj-card__title"><?php esc_html_e( 'Order details', 'peprodev-ups' ); ?></h4>
-		</header>
-		<ul class="mj-order__items">
-			<?php
-			foreach ( $mj_order->get_items() as $mj_item ) :
-				if ( ! $mj_item instanceof WC_Order_Item_Product ) {
-					continue;
-				}
-				$mj_product = $mj_item->get_product();
-				$mj_link    = $mj_product && $mj_product->is_visible() ? $mj_product->get_permalink( $mj_item ) : '';
-				$mj_courses = array();
-				if ( $mj_paid && $mj_product && function_exists( 'peprodev_ui_product_courses' ) ) {
-					$mj_courses = peprodev_ui_product_courses( $mj_product->get_parent_id() ? $mj_product->get_parent_id() : $mj_product->get_id() );
-				}
-				?>
-				<li class="mj-order__item">
-					<?php $mj_item_id = $mj_item->get_id(); ?>
-					<span class="mj-order__thumb">
-						<?php echo $mj_product ? wp_kses_post( $mj_product->get_image( 'full' ) ) : wp_kses_post( wc_placeholder_img( 'full' ) ); ?>
-					</span>
-					<span class="mj-order__info">
-						<?php if ( $mj_link ) : ?>
-							<a class="mj-order__name" href="<?php echo esc_url( $mj_link ); ?>"><?php echo esc_html( $mj_item->get_name() ); ?></a>
-						<?php else : ?>
-							<span class="mj-order__name"><?php echo esc_html( $mj_item->get_name() ); ?></span>
-						<?php endif; ?>
-						<span class="mj-order__qty"><?php /* translators: %s: item quantity. */ echo esc_html( sprintf( __( 'Quantity: %s', 'peprodev-ups' ), number_format_i18n( $mj_item->get_quantity() ) ) ); ?></span>
-						<?php
-						do_action( 'woocommerce_order_item_meta_start', $mj_item_id, $mj_item, $mj_order, false );
-						wc_display_item_meta( $mj_item, array( 'before' => '<div class="mj-order__item-meta">', 'after' => '</div>' ) );
-						do_action( 'woocommerce_order_item_meta_end', $mj_item_id, $mj_item, $mj_order, false );
-						?>
-					</span>
-					<span class="mj-order__line"><?php echo wp_kses_post( $mj_order->get_formatted_line_subtotal( $mj_item ) ); ?></span>
-					<?php foreach ( $mj_courses as $mj_course ) : ?>
-						<a class="btn mj-btn-secondary mj-order__course" href="<?php echo esc_url( peprodev_ui_course_url( $mj_course ) ); ?>"><?php esc_html_e( 'View course', 'peprodev-ups' ); ?></a>
-					<?php endforeach; ?>
-				</li>
-			<?php endforeach; ?>
-		</ul>
-		<dl class="mj-order__totals">
-			<?php foreach ( $mj_order->get_order_item_totals() as $mj_key => $mj_total ) : ?>
-				<div class="mj-order__total mj-order__total--<?php echo esc_attr( $mj_key ); ?>">
-					<dt><?php echo esc_html( rtrim( wp_strip_all_tags( $mj_total['label'] ), ':' ) ); ?></dt>
-					<dd><?php echo wp_kses_post( $mj_total['value'] ); ?></dd>
-				</div>
-			<?php endforeach; ?>
-		</dl>
-		<?php if ( $mj_order->get_customer_note() ) : ?>
-			<p class="mj-order__note"><strong><?php esc_html_e( 'Note:', 'peprodev-ups' ); ?></strong> <?php echo wp_kses_post( nl2br( wptexturize( $mj_order->get_customer_note() ) ) ); ?></p>
-		<?php endif; ?>
-		<?php if ( '' !== $mj_after ) : ?>
-			<div class="mj-order__hooks mj-order__hooks--after woocommerce"><?php echo $mj_after; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- output of other plugins' order hooks ?></div>
-		<?php endif; ?>
-	</section>
-
-	<?php if ( $mj_billing || $mj_ship ) : ?>
-		<section class="mj-card">
-			<div class="mj-order__addresses">
-				<?php if ( $mj_billing ) : ?>
-					<div>
-						<h4 class="mj-card__title"><?php esc_html_e( 'Billing address', 'peprodev-ups' ); ?></h4>
-						<address><?php echo wp_kses_post( $mj_billing ); ?>
-							<?php if ( $mj_order->get_billing_phone() ) : ?>
-								<br><span dir="ltr"><?php echo esc_html( $mj_order->get_billing_phone() ); ?></span>
-							<?php endif; ?>
-							<?php if ( $mj_order->get_billing_email() ) : ?>
-								<br><span dir="ltr"><?php echo esc_html( $mj_order->get_billing_email() ); ?></span>
-							<?php endif; ?>
-						</address>
-						<?php do_action( 'woocommerce_order_details_after_customer_address', 'billing', $mj_order ); ?>
-					</div>
-				<?php endif; ?>
-				<?php if ( $mj_ship ) : ?>
-					<div>
-						<h4 class="mj-card__title"><?php esc_html_e( 'Shipping address', 'peprodev-ups' ); ?></h4>
-						<address><?php echo wp_kses_post( $mj_ship ); ?></address>
-						<?php do_action( 'woocommerce_order_details_after_customer_address', 'shipping', $mj_order ); ?>
-					</div>
-				<?php endif; ?>
-			</div>
-		</section>
-	<?php endif; ?>
-
-	<?php if ( '' !== $mj_cust ) : ?>
-		<section class="mj-card mj-order__hooks mj-order__hooks--customer woocommerce"><?php echo $mj_cust; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- output of other plugins' order hooks ?></section>
-	<?php endif; ?>
-
 	<?php if ( $mj_notes ) : ?>
 		<section class="mj-card">
 			<header class="mj-card__head">
@@ -210,4 +149,39 @@ $mj_cust   = $mj_hook_html( 'woocommerce_order_details_after_customer_details', 
 			</ol>
 		</section>
 	<?php endif; ?>
+
+	<?php
+	/*
+	 * The hooks run in the order of the WooCommerce order page: "woocommerce_view_order" comes
+	 * first, and this view takes the place of its "woocommerce_order_details_table" callback, so
+	 * callbacks before and after that one land above and under the order, as they do there. All
+	 * "woocommerce_order_details_*" hooks then run inside the details, in their own order.
+	 */
+	global $wp_filter;
+	$mj_drawn = false;
+	$mj_draw  = function () use ( &$mj_drawn, $mj_order, $mj_paid, $mj_billing, $mj_ship, $mj_hook, $mj_box ) {
+		$mj_drawn = true;
+		$mj_box( (string) ob_get_clean(), 'woocommerce_view_order', 'view-before' );
+		include __DIR__ . '/dash-orders-view-details.php';
+		ob_start();
+	};
+	$mj_priority = has_action( 'woocommerce_view_order', 'woocommerce_order_details_table' );
+	if ( false === $mj_priority ) {
+		add_action( 'woocommerce_view_order', $mj_draw );
+	} else {
+		$mj_table = $wp_filter['woocommerce_view_order']->callbacks[ $mj_priority ]['woocommerce_order_details_table']['function'];
+		$wp_filter['woocommerce_view_order']->callbacks[ $mj_priority ]['woocommerce_order_details_table']['function'] = $mj_draw;
+	}
+	ob_start();
+	do_action( 'woocommerce_view_order', $mj_order->get_id() );
+	if ( false === $mj_priority ) {
+		remove_action( 'woocommerce_view_order', $mj_draw );
+	} elseif ( isset( $wp_filter['woocommerce_view_order']->callbacks[ $mj_priority ]['woocommerce_order_details_table'] ) ) {
+		$wp_filter['woocommerce_view_order']->callbacks[ $mj_priority ]['woocommerce_order_details_table']['function'] = $mj_table;
+	}
+	if ( ! $mj_drawn ) { // a callback took the table off the hook while it ran
+		$mj_draw();
+	}
+	$mj_box( (string) ob_get_clean(), 'woocommerce_view_order', 'view-after' );
+	?>
 </div>

@@ -3,7 +3,7 @@
 Profile builder, user dashboard and OTP/SMS/Google login and registration for WordPress, with WooCommerce, LearnDash and WPML support. Free and open source (GPLv2 or later).
 
 [![WordPress.org](https://img.shields.io/badge/WordPress.org-peprodev--ups-21759b)](https://wordpress.org/plugins/peprodev-ups/)
-![Version](https://img.shields.io/badge/version-8.3.9-blue)
+![Version](https://img.shields.io/badge/version-8.3.10-blue)
 ![WordPress](https://img.shields.io/badge/WordPress-5.0%2B%20%7C%20tested%207.1-21759b)
 ![PHP](https://img.shields.io/badge/PHP-7.2%2B-777bb4)
 ![License](https://img.shields.io/badge/license-GPLv2%2B-green)
@@ -15,7 +15,7 @@ Developed by **[Pepro Development Group](https://pepro.dev/)** / Lead Developer:
 
 | | |
 |--|--|
-| **Stable version** | 8.3.9 |
+| **Stable version** | 8.3.10 |
 | **Requires WordPress** | 5.0 or later (tested up to 7.1) |
 | **Requires PHP** | 7.2 or later |
 | **WooCommerce** | optional, tested up to 9.8 |
@@ -142,7 +142,10 @@ Existing users (matched by their verified Google email) are logged in; new email
 | `peprodev_ui_show_learndash_screen` | filter | Show the LearnDash screen (default: only when LearnDash is active, 8.3.8) |
 | `peprodev_ui_design_palettes` | filter | Ready color palettes of the Modern UI Design screen (8.3.7) |
 | `peprofile_find_profile_shortcode_page` | filter | Page reused as the dashboard page instead of creating a new one (8.2.30) |
-| WooCommerce order hooks | action | The modern order view (8.3.0) runs `woocommerce_view_order` (without WooCommerce's own table), `woocommerce_order_details_before_order_table`, `woocommerce_order_item_meta_start` / `_end`, `woocommerce_order_details_after_order_table`, `woocommerce_after_order_details`, `woocommerce_order_details_after_customer_address` and `woocommerce_order_details_after_customer_details`, so plugins can add their data (licenses, keys, players, tracking) as on the WooCommerce order page |
+| WooCommerce order hooks | action | The modern order view runs the hooks of the WooCommerce order page in the same order (8.3.10): `woocommerce_view_order` (callbacks before WooCommerce's table show above the order, the ones after it under the order), `woocommerce_order_details_before_order_table`, `woocommerce_order_details_before_order_table_items`, `woocommerce_order_item_meta_start` / `_end`, `woocommerce_order_details_after_order_table_items`, `woocommerce_order_details_after_order_table`, `woocommerce_after_order_details`, `woocommerce_order_details_after_customer_address`, `woocommerce_order_details_after_customer_details`. Each hook gets its own box, and a hook with nothing to show gets none |
+| WooCommerce order filters | filter | The same view applies `woocommerce_purchase_order_item_types`, `woocommerce_order_item_visible`, `woocommerce_order_item_class`, `woocommerce_order_item_permalink`, `woocommerce_order_item_name`, `woocommerce_order_item_quantity_html` and `woocommerce_purchase_note_order_statuses` (8.3.10), besides the ones inside WooCommerce's order methods (totals, addresses, actions) |
+| `peprodev_ui_order_hook_html` | filter | `(string $html, string $hook, WC_Order $order, string $position)` change or add to the output of an order hook (8.3.10) |
+| `peprodev_ui_order_hook_has_content` | filter | `(bool $visible, string $html, string $hook, WC_Order $order, string $position)` whether that output needs a box; output without one is still printed (8.3.10) |
 
 ## Hooks added in 8.1.0
 

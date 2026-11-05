@@ -8,6 +8,7 @@ Developed by [Pepro Development Group](https://pepro.dev/), Lead Developer: [Ami
 <summary><strong>Version 8.x.x</strong></summary>
 &nbsp;
 
+- [Version 8.3.10](#version-8310)
 - [Version 8.3.9](#version-839)
 - [Version 8.3.8](#version-838)
 - [Version 8.3.7](#version-837)
@@ -118,6 +119,13 @@ Developed by [Pepro Development Group](https://pepro.dev/), Lead Developer: [Ami
 </details>
 
 ---
+
+## Version 8.3.10
+- Release date: 2026-11-05 | 1405-08-14  [&uarr;](#table-of-contents)
+- **Changed** The modern order view follows the WooCommerce order page: all hooks run in WooCommerce's order, `woocommerce_view_order` callbacks land above or under the order according to their priority, and order updates come first
+- **New** `woocommerce_order_details_before_order_table_items` / `_after_order_table_items`, WooCommerce item filters (`woocommerce_order_item_name`, `_quantity_html`, `_class`, `_permalink`, `_visible`, `woocommerce_purchase_order_item_types`) and purchase notes in the modern order view
+- **New** `peprodev_ui_order_hook_html` and `peprodev_ui_order_hook_has_content` filters
+- **Fixed** A hook with nothing to show no longer leaves an empty box; its scripts and styles are still printed
 
 ## Version 8.3.9
 - Release date: 2026-11-05 | 1405-08-14  [&uarr;](#table-of-contents)

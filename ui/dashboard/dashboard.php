@@ -120,6 +120,22 @@ function peprodev_ui_dashboard_templates( $templates ) {
 add_filter( 'peprofile_get_template_part', 'peprodev_ui_dashboard_templates' );
 
 /**
+ * Whether HTML shows anything to the visitor: text or an element such as an image, a player or a
+ * form control. Scripts, styles, comments and empty tags show nothing.
+ *
+ * @param string $html HTML.
+ * @return bool
+ */
+function peprodev_ui_html_has_content( $html ) {
+	$html = (string) preg_replace( '#<(script|style|noscript|template)\b[^>]*>.*?</\1\s*>|<!--.*?-->#is', '', (string) $html );
+	if ( preg_match( '#<(img|svg|picture|video|audio|iframe|canvas|object|embed|input|select|textarea|button|hr)\b#i', $html ) ) {
+		return true;
+	}
+	$text = html_entity_decode( wp_strip_all_tags( $html ), ENT_QUOTES, 'UTF-8' );
+	return '' !== trim( str_replace( "\xC2\xA0", ' ', $text ) );
+}
+
+/**
  * The dashboard icons are Phosphor SVG masks (profile-ui.css), so the
  * plugin's Font Awesome Pro stylesheet is not needed on this page.
  */

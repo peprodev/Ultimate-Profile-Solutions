@@ -2,8 +2,8 @@
 Contributors: amirhpcom, peprodev, blackswanlab
 Donate link: https://peprodev.com/donate/
 Tags: profile, dashboard, login-registration
-Version: 8.3.9
-Stable tag: 8.3.9
+Version: 8.3.10
+Stable tag: 8.3.10
 Requires at least: 5.0
 Tested up to: 7.1
 Requires PHP: 7.2
@@ -165,6 +165,13 @@ Your support and feedback have been key in shaping this plugin into a reliable a
 🎂 Also, a big congratulations to WordPress on its 22nd birthday 🥳🍾!
 We're proud to be part of this amazing journey with the WordPress community 💙
 Here's to many more years of innovation, freedom, and open-source collaboration 😍!
+
+= 8.3.10 =
+Release date: 2026-11-05
+
+* Changed: the modern order view follows the WooCommerce order page: hooks run in the same order, callbacks of woocommerce_view_order land above or under the order by priority, and order updates come first.
+* New: the view also runs the order table item hooks and the WooCommerce item filters (name, quantity, class, link, visibility, purchase note), and the peprodev_ui_order_hook_html filter lets plugins change the output of any hook.
+* Fixed: a hook that outputs nothing visible no longer leaves an empty box; its scripts and styles still load.
 
 = 8.3.9 =
 Release date: 2026-11-05
@@ -482,6 +489,9 @@ Release date: 2026-09-27
 - 🐞 Fixed LearnDash issue with incorrect date display
 
 == Upgrade Notice ==
+
+= 8.3.10 =
+The modern order view follows the WooCommerce hook order, applies the WooCommerce item filters and shows no empty boxes.
 
 = 8.3.9 =
 New IPPanel NEW SMS gateway on the IPPanel Edge API.
