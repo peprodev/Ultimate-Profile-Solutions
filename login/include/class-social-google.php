@@ -391,6 +391,8 @@ final class PeproSocial_Google extends PeproDevUPS {
     $by_sub = get_users(array("meta_key" => "pepro_google_sub", "meta_value" => $sub, "number" => 1, "fields" => "all"));
     if (!empty($by_sub)) return $by_sub[0];
     $user = get_user_by("email", $email);
+    // an address typed into a profile and never verified proves nothing about who owns that account
+    if ($user && "yes" === get_user_meta($user->ID, "pepro_user_email_unconfirmed", true) && "yes" !== get_user_meta($user->ID, "pepro_user_is_email_verified", true)) return null;
     return $user ? $user : null;
   }
   protected function create_user($email, $info) {

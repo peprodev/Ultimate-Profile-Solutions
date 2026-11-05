@@ -1726,6 +1726,21 @@ if (!class_exists("PeproDevUPS_Profile")) {
                     // only admin-defined, editable registration fields may be written; never arbitrary meta keys
                     foreach ($PeproDevUPS_Login->get_register_fields() as $field) {
                       if (isset($field["meta_name"], $field["is-editable"]) && "yes" == $field["is-editable"] && $field["meta_name"] === $index["name"]) {
+                        if ("user_mobile" === $field["meta_name"]) {
+                          // the mobile number is an identity: it needs proof of ownership and one owner
+                          $new_mobile = $PeproDevUPS_Login->clean_mobile_number(trim($index["value"]));
+                          if ((string) $new_mobile === (string) $PeproDevUPS_Login->clean_mobile_number(get_user_meta($user_id, "user_mobile", true))) continue;
+                          if (in_array($PeproDevUPS_Login->pro_verify, array("sms", "both"), true)) {
+                            wp_send_json_error(array("msg" => __("Please change your mobile number from the Verify Mobile section.", "peprodev-ups")));
+                            return;
+                          }
+                          $mobile_owner = $new_mobile ? $PeproDevUPS_Login->get_user_by_mobile($new_mobile) : false;
+                          if ($mobile_owner && (int) $mobile_owner !== (int) $user_id) {
+                            wp_send_json_error(array("msg" => __("The mobile number is currently in use by another account.", "peprodev-ups")));
+                            return;
+                          }
+                          delete_user_meta($user_id, "pepro_user_is_sms_verified");
+                        }
                         update_user_meta($user_id, $field["meta_name"], sanitize_text_field(trim($index['value'])));
                       }
                     }
@@ -1802,7 +1817,13 @@ if (!class_exists("PeproDevUPS_Profile")) {
 
               do_action("peprofile_user_details_edit_save_details", $_POST, $user_id);
 
+              $email_changed = !empty($user->user_email) && 0 !== strcasecmp((string) $user->user_email, (string) $current_user->user_email);
               wp_update_user($user);
+              if ($email_changed) {
+                // a new address is unproven until it is verified again
+                delete_user_meta($user_id, "pepro_user_is_email_verified");
+                update_user_meta($user_id, "pepro_user_email_unconfirmed", "yes");
+              }
               $avatar_url = get_avatar_url($user_id, array("size" => "96"));
               $retuen["avatar"] = $avatar_url;
               $upload_dir   = wp_upload_dir();

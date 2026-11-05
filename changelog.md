@@ -8,6 +8,7 @@ Developed by [Pepro Development Group](https://pepro.dev/), Lead Developer: [Ami
 <summary><strong>Version 8.x.x</strong></summary>
 &nbsp;
 
+- [Version 8.3.16](#version-8316)
 - [Version 8.3.15](#version-8315)
 - [Version 8.3.14](#version-8314)
 - [Version 8.3.13](#version-8313)
@@ -124,6 +125,10 @@ Developed by [Pepro Development Group](https://pepro.dev/), Lead Developer: [Ami
 </details>
 
 ---
+
+## Version 8.3.16
+- Release date: 2026-11-05 | 1405-08-14  [&uarr;](#table-of-contents)
+- Security: mobile and email changes need proof again. With SMS verification on, the number changes only through Verify Mobile; otherwise a number held by another account is refused and the verified mark is cleared. A changed email loses its verified mark, Google sign-in will not link to an address typed into a profile and never verified, and a mobile code works only for the number it was sent to.
 
 ## Version 8.3.15
 - Release date: 2026-11-05 | 1405-08-14  [&uarr;](#table-of-contents)

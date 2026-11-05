@@ -2,8 +2,8 @@
 Contributors: amirhpcom, peprodev, blackswanlab
 Donate link: https://peprodev.com/donate/
 Tags: profile, dashboard, login-registration
-Version: 8.3.15
-Stable tag: 8.3.15
+Version: 8.3.16
+Stable tag: 8.3.16
 Requires at least: 5.0
 Tested up to: 7.1
 Requires PHP: 7.2
@@ -165,6 +165,11 @@ Your support and feedback have been key in shaping this plugin into a reliable a
 🎂 Also, a big congratulations to WordPress on its 22nd birthday 🥳🍾!
 We're proud to be part of this amazing journey with the WordPress community 💙
 Here's to many more years of innovation, freedom, and open-source collaboration 😍!
+
+= 8.3.16 =
+Release date: 2026-11-05
+
+* Security: mobile and email changes need proof again. With SMS verification on, the number changes only through Verify Mobile; otherwise a number held by another account is refused and the verified mark is cleared. A changed email loses its verified mark, Google sign-in will not link to an address typed into a profile and never verified, and a mobile code works only for the number it was sent to.
 
 = 8.3.15 =
 Release date: 2026-11-05
@@ -514,6 +519,9 @@ Release date: 2026-09-27
 - 🐞 Fixed LearnDash issue with incorrect date display
 
 == Upgrade Notice ==
+
+= 8.3.16 =
+Security: changing a mobile or email now needs verification, and Google sign-in won't link to an unverified changed email.
 
 = 8.3.15 =
 Security: subscriber CSV export is safe to open in a spreadsheet.

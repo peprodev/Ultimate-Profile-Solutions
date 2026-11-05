@@ -6483,3 +6483,6 @@ msgstr "کلید دسترسی را وارد کنید و روی بارگذاری 
 
 msgid "No pattern yet? Write the text here and send it to IPPanel. Use %code% for the code. New patterns are reviewed by IPPanel before they can be used; then choose it above."
 msgstr "هنوز پترن ندارید؟ متن را اینجا بنویسید و برای آی‌پی‌پنل بفرستید. برای کد از %code% استفاده کنید. پترن‌های جدید پیش از استفاده توسط آی‌پی‌پنل بررسی می‌شوند؛ سپس آن را در بالا انتخاب کنید."
+
+msgid "Please change your mobile number from the Verify Mobile section."
+msgstr "برای تغییر شماره موبایل از بخش تأیید موبایل استفاده کنید."

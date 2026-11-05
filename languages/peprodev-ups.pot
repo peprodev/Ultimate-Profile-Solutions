@@ -6142,3 +6142,6 @@ msgstr ""
 
 msgid "No pattern yet? Write the text here and send it to IPPanel. Use %code% for the code. New patterns are reviewed by IPPanel before they can be used; then choose it above."
 msgstr ""
+
+msgid "Please change your mobile number from the Verify Mobile section."
+msgstr ""

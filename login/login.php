@@ -2037,7 +2037,7 @@ if (!class_exists("PeproDevUPS_Login")) {
                 }
                 // verify sms if OTP passed
                 if (isset($param["verification"]) && !empty($param["verification"])) {
-                  $verified = $this->check_verification_sms($user->ID, trim(sanitize_text_field($this->convert_to_english($param["verification"]))));
+                  $verified = $this->check_verification_sms($user->ID, trim(sanitize_text_field($this->convert_to_english($param["verification"]))), $valid_mobile);
                   if ($verified) {
                     if (get_current_user_id() == $user->ID && current_user_can("edit_user", $user->ID)){
                       update_user_meta($user->ID, "user_mobile", $valid_mobile);
@@ -2315,7 +2315,7 @@ if (!class_exists("PeproDevUPS_Login")) {
                 }
                 // verify sms if OTP passed
                 if (isset($param["verification"]) && !empty($param["verification"])) {
-                  $verified = $this->check_verification_sms($user->ID, trim(sanitize_text_field($this->convert_to_english($param["verification"]))));
+                  $verified = $this->check_verification_sms($user->ID, trim(sanitize_text_field($this->convert_to_english($param["verification"]))), $valid_mobile);
                   if ($verified) {
                     if (get_current_user_id() == $user->ID && current_user_can("edit_user", $user->ID)){
                       update_user_meta($user->ID, "user_mobile", $valid_mobile);
@@ -3236,6 +3236,7 @@ if (!class_exists("PeproDevUPS_Login")) {
       }
       if (!$this->otp_send_allowed($valid_mobile)) return false;
       $otp_code = $this->make_otp($user_id, $this->verification_digits);
+      update_user_meta($user_id, "_sms_otp_mobile", $valid_mobile);
       $this->is_localhost() && defined("WP_DEBUG") && WP_DEBUG and error_log("SMS OTP $mobile : $otp_code");
       return $this->sendmsg_sms($valid_mobile, $otp_code, $otp_code);
     }
@@ -3251,7 +3252,13 @@ if (!class_exists("PeproDevUPS_Login")) {
       $slug = md5(__CLASS__ . $key);
       delete_transient($slug);
     }
-    public function check_verification_sms($user_id = 0, $verification = "") {
+    /**
+     * @param int          $user_id
+     * @param string       $verification code the user typed
+     * @param string|false $mobile       when set, the code must have been sent to this number
+     */
+    public function check_verification_sms($user_id = 0, $verification = "", $mobile = false) {
+      if (false !== $mobile && (string) $mobile !== (string) get_the_author_meta("_sms_otp_mobile", $user_id)) return false;
       $_otp_code = get_the_author_meta("_sms_otp_code", $user_id);
       $_otp_date = get_the_author_meta("_sms_otp_date", $user_id);
       $_otp_now  = $this->wp_date(NULL);
