@@ -2,8 +2,8 @@
 Contributors: amirhpcom, peprodev, blackswanlab
 Donate link: https://peprodev.com/donate/
 Tags: profile, dashboard, login-registration
-Version: 8.3.18
-Stable tag: 8.3.18
+Version: 8.3.19
+Stable tag: 8.3.19
 Requires at least: 5.0
 Tested up to: 7.1
 Requires PHP: 7.2
@@ -165,6 +165,11 @@ Your support and feedback have been key in shaping this plugin into a reliable a
 🎂 Also, a big congratulations to WordPress on its 22nd birthday 🥳🍾!
 We're proud to be part of this amazing journey with the WordPress community 💙
 Here's to many more years of innovation, freedom, and open-source collaboration 😍!
+
+= 8.3.19 =
+Release date: 2026-11-05
+
+* Security: the hidden login address now follows the same action WordPress uses, and Kavenegar always sends over HTTPS with certificate checks on.
 
 = 8.3.18 =
 Release date: 2026-11-05
@@ -529,6 +534,9 @@ Release date: 2026-09-27
 - 🐞 Fixed LearnDash issue with incorrect date display
 
 == Upgrade Notice ==
+
+= 8.3.19 =
+Security: hidden login check tightened, and Kavenegar now uses verified HTTPS.
 
 = 8.3.18 =
 Security: the orders and stats shortcodes no longer list guest orders to logged-out visitors.

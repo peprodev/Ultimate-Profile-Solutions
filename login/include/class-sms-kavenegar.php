@@ -108,8 +108,9 @@ final class PeproSMS_KavehNegar_Gateway extends PeproDevUPS {
     if (extension_loaded('curl')) {
       $ch = curl_init($url);
       curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
-      curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, false);
-      curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+      curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, 2);
+      curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, true);
+      curl_setopt($ch, CURLOPT_CAINFO, ABSPATH . WPINC . "/certificates/ca-bundle.crt");
       $sms_response = curl_exec($ch);
       curl_close($ch);
     } else {
@@ -153,12 +154,13 @@ final class PeproSMS_KavehNegar_Gateway extends PeproDevUPS {
       $tokensParam .= "&" . $tokenName . rawurlencode(html_entity_decode($lookupval, ENT_QUOTES, 'UTF-8'));
     }
     $templateName = trim($templateName);
-    $url = "http://api.kavenegar.com/v1/{$username}/verify/lookup.json?receptor={$receiver}&template={$templateName}{$tokensParam}";
+    $url = "https://api.kavenegar.com/v1/{$username}/verify/lookup.json?receptor={$receiver}&template={$templateName}{$tokensParam}";
     if (extension_loaded('curl')) {
       $ch = curl_init($url);
       curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
-      curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, false);
-      curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
+      curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, 2);
+      curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, true);
+      curl_setopt($ch, CURLOPT_CAINFO, ABSPATH . WPINC . "/certificates/ca-bundle.crt");
       $sms_response = curl_exec($ch);
       curl_close($ch);
     } else {

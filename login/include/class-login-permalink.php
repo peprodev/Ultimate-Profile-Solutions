@@ -354,7 +354,7 @@ if (defined('ABSPATH') && ! class_exists('WPS_Hide_Login')) {
 
 			do_action('wps_hide_login_before_redirect', $request);
 
-			if (! (isset($_GET['action']) && $_GET['action'] === 'postpass' && isset($_POST['post_password']))) {
+			if (! (isset($_REQUEST['action']) && $_REQUEST['action'] === 'postpass' && isset($_POST['post_password']))) {
 
 				if (is_admin() && ! is_user_logged_in() && ! defined('WP_CLI') && ! defined('DOING_AJAX') && ! defined('DOING_CRON') && $pagenow !== 'admin-post.php' && $request['path'] !== '/wp-admin/options.php') {
 					wp_safe_redirect($this->new_redirect_url());
