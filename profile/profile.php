@@ -1560,7 +1560,10 @@ if (!class_exists("PeproDevUPS_Profile")) {
                   array('%d', '%d')
                 );
               } else {
-                if ($this->notif_exist($id)) {
+                // a seen row may only be created for an announcement this user can see; a private notification
+                // is assigned by the admin, and that row is what grants access to its content
+                $announcement = $wpdb->get_row($wpdb->prepare("SELECT * FROM `{$this->tbl_notif}` WHERE `id`=%d AND `users_list`='all'", (int) $id));
+                if ($announcement && $this->user_has_access_to_annoncment(get_current_user_id(), $announcement)) {
                   // add to users
                   $db = $wpdb->insert(
                     "{$this->tbl_notif}_list",
@@ -2352,32 +2355,29 @@ if (!class_exists("PeproDevUPS_Profile")) {
     public function user_has_access_to_annoncment($user_id, $notif) {
       if (!$user_id) $user_id = get_current_user_id();
       if (!$notif) return false;
-      $has_access = true;
+      // no limit set: everyone. Limits set: passing any one of them is enough.
+      $restricted = false;
       if (isset($notif->access_groups) && !empty($notif->access_groups)) {
-        foreach ((array) explode(",", $notif->access_groups) as $group_id) {
-          if ($has_access != false) break;
-          if (class_exists("\Groups_User_Group")) $has_access = false !== \Groups_User_Group::read($user_id, $group_id);
-        }
-        if ($has_access) {
-          return $has_access;
+        $restricted = true;
+        if (class_exists("\Groups_User_Group")) {
+          foreach ((array) explode(",", $notif->access_groups) as $group_id) {
+            if (false !== \Groups_User_Group::read($user_id, $group_id)) return true;
+          }
         }
       }
-      if ($this->useLD && isset($notif->learn_dash) && !empty($notif->learn_dash)) {
-        foreach ((array) explode(",", $notif->learn_dash) as $course_id) {
-          if ($has_access != false) break;
-          $has_access = false !== sfwd_lms_has_access($course_id, $user_id);
-        }
-        if ($has_access) {
-          return $has_access;
+      if (isset($notif->learn_dash) && !empty($notif->learn_dash)) {
+        $restricted = true;
+        if ($this->useLD) {
+          foreach ((array) explode(",", $notif->learn_dash) as $course_id) {
+            if (false !== sfwd_lms_has_access($course_id, $user_id)) return true;
+          }
         }
       }
       if (isset($notif->user_roles) && !empty($notif->user_roles)) {
-        $has_access = $this->is_user_in_desired_roles_list($user_id, explode(",", $notif->user_roles));
-        if ($has_access) {
-          return $has_access;
-        }
+        $restricted = true;
+        if ($this->is_user_in_desired_roles_list($user_id, explode(",", $notif->user_roles))) return true;
       }
-      return $has_access;
+      return !$restricted;
     }
     public function get_public_announcements() {
       // same list is needed several times while rendering one dashboard page

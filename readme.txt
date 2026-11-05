@@ -2,8 +2,8 @@
 Contributors: amirhpcom, peprodev, blackswanlab
 Donate link: https://peprodev.com/donate/
 Tags: profile, dashboard, login-registration
-Version: 8.3.13
-Stable tag: 8.3.13
+Version: 8.3.14
+Stable tag: 8.3.14
 Requires at least: 5.0
 Tested up to: 7.1
 Requires PHP: 7.2
@@ -165,6 +165,11 @@ Your support and feedback have been key in shaping this plugin into a reliable a
 🎂 Also, a big congratulations to WordPress on its 22nd birthday 🥳🍾!
 We're proud to be part of this amazing journey with the WordPress community 💙
 Here's to many more years of innovation, freedom, and open-source collaboration 😍!
+
+= 8.3.14 =
+Release date: 2026-11-05
+
+* Security: a member can no longer read a private notification by marking its ID as read, and group, course and role limits on announcements are now enforced. Limits that had no effect before start to apply, and an announcement limited to Groups or LearnDash is hidden while that plugin is off.
 
 = 8.3.13 =
 Release date: 2026-11-05
@@ -504,6 +509,9 @@ Release date: 2026-09-27
 - 🐞 Fixed LearnDash issue with incorrect date display
 
 == Upgrade Notice ==
+
+= 8.3.14 =
+Security: private notifications stay private, and announcement group, course and role limits now apply.
 
 = 8.3.13 =
 Security: fixes reflected XSS in the dashboard section value and the admin section search.

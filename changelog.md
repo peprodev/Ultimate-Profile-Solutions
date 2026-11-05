@@ -8,6 +8,7 @@ Developed by [Pepro Development Group](https://pepro.dev/), Lead Developer: [Ami
 <summary><strong>Version 8.x.x</strong></summary>
 &nbsp;
 
+- [Version 8.3.14](#version-8314)
 - [Version 8.3.13](#version-8313)
 - [Version 8.3.12](#version-8312)
 - [Version 8.3.11](#version-8311)
@@ -122,6 +123,10 @@ Developed by [Pepro Development Group](https://pepro.dev/), Lead Developer: [Ami
 </details>
 
 ---
+
+## Version 8.3.14
+- Release date: 2026-11-05 | 1405-08-14  [&uarr;](#table-of-contents)
+- Security: a member can no longer read a private notification by marking its ID as read, and group, course and role limits on announcements are now enforced. Limits that had no effect before start to apply, and an announcement limited to Groups or LearnDash is hidden while that plugin is off.
 
 ## Version 8.3.13
 - Release date: 2026-11-05 | 1405-08-14  [&uarr;](#table-of-contents)
