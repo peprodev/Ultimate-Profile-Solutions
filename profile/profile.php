@@ -1213,6 +1213,7 @@ if (!class_exists("PeproDevUPS_Profile")) {
           </div>';
     }
     public function peprofile_shortcode_wc_stats($atts = array(), $content = "") {
+      if (!is_user_logged_in()) return "";
       if (!$this->_wc_activated()) return "";
       $atts = extract(shortcode_atts(array("class" => ""), $atts));
       ob_start();
@@ -1300,6 +1301,7 @@ if (!class_exists("PeproDevUPS_Profile")) {
       return $tcona;
     }
     public function peprofile_shortcode_wc_orders($atts = array(), $content = "") {
+      if (!is_user_logged_in()) return "";
       if (!$this->_wc_activated()) return "";
       $atts = extract(shortcode_atts(array('limit' => '10'), $atts));
       $limit = max(1, absint($limit));
