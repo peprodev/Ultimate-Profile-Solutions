@@ -36,7 +36,7 @@ $loadingRing = '<div class="lds-ring2"><div></div><div></div><div></div><div></d
       <div class="card-body">
         <div id="toggle_search_container" class="hide">
           <div class="input-group search mb-3">
-            <input class="search-here form-control" type="text" id="search-here" placeholder="<?php echo esc_html_x("Search here and hit Enter ...", "section-panel", "peprodev-ups");?>" style="padding-inline: 0.7rem;" integrity="<?php echo $integrity;?>" wparam="<?php echo $PeproDevUPS_Profile->setting_slug;?>" lparam="search_section" value="<?php echo $srch;?>" />
+            <input class="search-here form-control" type="text" id="search-here" placeholder="<?php echo esc_html_x("Search here and hit Enter ...", "section-panel", "peprodev-ups");?>" style="padding-inline: 0.7rem;" integrity="<?php echo $integrity;?>" wparam="<?php echo $PeproDevUPS_Profile->setting_slug;?>" lparam="search_section" value="<?php echo esc_attr($srch);?>" />
             <div class="input-group-append">
               <button class="btn btn-primary clear_search btn-sm" title="<?php echo esc_html_x("Clear search", "section-panel", "peprodev-ups");?>"><i class="material-icons">close</i></button>
             </div>

@@ -121,7 +121,7 @@ class dash_index extends PeproDevUPS {
         });
       })(jQuery);
     </script>
-    <div class="profile-page-wrapper page-<?php echo $current_requested_slug; ?>">
+    <div class="profile-page-wrapper page-<?php echo esc_attr($current_requested_slug); ?>">
       <aside class="menu-sidebar d-none d-lg-block">
         <div class="menu-sidebar__content js-scrollbar1">
           <nav class="navbar-sidebar">
@@ -142,7 +142,7 @@ class dash_index extends PeproDevUPS {
             ?>
             <script>
               function make_active_li(e) {
-                var div = document.querySelectorAll(`[data-ref='<?php echo $t_section; ?>']`),
+                var div = document.querySelectorAll("[data-ref='" + CSS.escape(<?php echo wp_json_encode($t_section, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP); ?>) + "']"),
                   i;
                 for (i = 0; i < div.length; ++i) {
                   div[i].className = div[i].className + ' active';
@@ -160,7 +160,7 @@ class dash_index extends PeproDevUPS {
           </nav>
         </div>
       </aside>
-      <div class="main-content section-<?php echo $current_requested_slug; ?>">
+      <div class="main-content section-<?php echo esc_attr($current_requested_slug); ?>">
         <div class="section__content section__content--p30">
           <?php
 

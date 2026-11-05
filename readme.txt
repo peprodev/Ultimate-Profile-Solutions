@@ -2,8 +2,8 @@
 Contributors: amirhpcom, peprodev, blackswanlab
 Donate link: https://peprodev.com/donate/
 Tags: profile, dashboard, login-registration
-Version: 8.3.12
-Stable tag: 8.3.12
+Version: 8.3.13
+Stable tag: 8.3.13
 Requires at least: 5.0
 Tested up to: 7.1
 Requires PHP: 7.2
@@ -165,6 +165,11 @@ Your support and feedback have been key in shaping this plugin into a reliable a
 🎂 Also, a big congratulations to WordPress on its 22nd birthday 🥳🍾!
 We're proud to be part of this amazing journey with the WordPress community 💙
 Here's to many more years of innovation, freedom, and open-source collaboration 😍!
+
+= 8.3.13 =
+Release date: 2026-11-05
+
+* Security: fixed reflected XSS. The dashboard section value and the admin section search value are now encoded where they are printed.
 
 = 8.3.12 =
 Release date: 2026-11-05
@@ -499,6 +504,9 @@ Release date: 2026-09-27
 - 🐞 Fixed LearnDash issue with incorrect date display
 
 == Upgrade Notice ==
+
+= 8.3.13 =
+Security: fixes reflected XSS in the dashboard section value and the admin section search.
 
 = 8.3.12 =
 Security: orders open only for the account that placed them or a shop manager.

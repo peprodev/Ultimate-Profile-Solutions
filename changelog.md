@@ -8,6 +8,7 @@ Developed by [Pepro Development Group](https://pepro.dev/), Lead Developer: [Ami
 <summary><strong>Version 8.x.x</strong></summary>
 &nbsp;
 
+- [Version 8.3.13](#version-8313)
 - [Version 8.3.12](#version-8312)
 - [Version 8.3.11](#version-8311)
 - [Version 8.3.10](#version-8310)
@@ -121,6 +122,10 @@ Developed by [Pepro Development Group](https://pepro.dev/), Lead Developer: [Ami
 </details>
 
 ---
+
+## Version 8.3.13
+- Release date: 2026-11-05 | 1405-08-14  [&uarr;](#table-of-contents)
+- Security: fixed reflected XSS. The dashboard section value and the admin section search value are now encoded where they are printed.
 
 ## Version 8.3.12
 - Release date: 2026-11-05 | 1405-08-14  [&uarr;](#table-of-contents)
