@@ -8,6 +8,7 @@ Developed by [Pepro Development Group](https://pepro.dev/), Lead Developer: [Ami
 <summary><strong>Version 8.x.x</strong></summary>
 &nbsp;
 
+- [Version 8.3.11](#version-8311)
 - [Version 8.3.10](#version-8310)
 - [Version 8.3.9](#version-839)
 - [Version 8.3.8](#version-838)
@@ -119,6 +120,10 @@ Developed by [Pepro Development Group](https://pepro.dev/), Lead Developer: [Ami
 </details>
 
 ---
+
+## Version 8.3.11
+- Release date: 2026-11-05 | 1405-08-14  [&uarr;](#table-of-contents)
+- Hardened: the IPPanel NEW and FarazSMS gateways no longer follow HTTP redirects, so the API key can never be forwarded to another host.
 
 ## Version 8.3.10
 - Release date: 2026-11-05 | 1405-08-14  [&uarr;](#table-of-contents)

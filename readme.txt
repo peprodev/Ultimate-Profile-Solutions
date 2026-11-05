@@ -2,8 +2,8 @@
 Contributors: amirhpcom, peprodev, blackswanlab
 Donate link: https://peprodev.com/donate/
 Tags: profile, dashboard, login-registration
-Version: 8.3.10
-Stable tag: 8.3.10
+Version: 8.3.11
+Stable tag: 8.3.11
 Requires at least: 5.0
 Tested up to: 7.1
 Requires PHP: 7.2
@@ -165,6 +165,11 @@ Your support and feedback have been key in shaping this plugin into a reliable a
 🎂 Also, a big congratulations to WordPress on its 22nd birthday 🥳🍾!
 We're proud to be part of this amazing journey with the WordPress community 💙
 Here's to many more years of innovation, freedom, and open-source collaboration 😍!
+
+= 8.3.11 =
+Release date: 2026-11-05
+
+* Hardened: the IPPanel NEW and FarazSMS gateways no longer follow HTTP redirects, so the API key can never be forwarded to another host.
 
 = 8.3.10 =
 Release date: 2026-11-05
@@ -489,6 +494,9 @@ Release date: 2026-09-27
 - 🐞 Fixed LearnDash issue with incorrect date display
 
 == Upgrade Notice ==
+
+= 8.3.11 =
+Security hardening: the IPPanel NEW and FarazSMS gateways no longer follow HTTP redirects.
 
 = 8.3.10 =
 The modern order view follows the WooCommerce hook order, applies the WooCommerce item filters and shows no empty boxes.

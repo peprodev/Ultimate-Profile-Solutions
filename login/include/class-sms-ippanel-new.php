@@ -49,6 +49,7 @@ final class PeproSMS_IPPanelNew_Gateway extends PeproSMS_Gateway_Base {
     $args = array(
       "method"  => $method,
       "timeout" => 20,
+      "redirection" => 0,
       "headers" => array(
         "Accept"        => "application/json",
         "Content-Type"  => "application/json",
