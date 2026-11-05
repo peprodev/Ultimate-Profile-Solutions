@@ -31,18 +31,13 @@ function peprodev_user_has_access_wc_order($order){
 		return false; // If the order doesn't exist, return false
 	}
 	
-	// Get the order's customer ID and email
-	$customer_id = $order->get_user_id();
-	$customer_email = $order->get_billing_email();
+	// Get the order's customer ID
+	$customer_id = (int) $order->get_user_id();
+	$user_id     = get_current_user_id();
 	
-	// Get the user's email
-	$user       = wp_get_current_user();
-	$user_id    = $user->ID;
-	$user_email = $user ? $user->user_email : "";
-	
-	// Check if the user is the one who placed the order
-	if ($user_id == $customer_id || $user_email == $customer_email) {
-		return true; // The user is the customer or has the same email, so they can view the order
+	// Only the account that placed the order; an email match proves nothing, it can be changed without confirmation
+	if ($user_id && $user_id === $customer_id) {
+		return true;
 	}
 	
 	// Check if the user has the 'manage_woocommerce' capability (admin/shop manager)

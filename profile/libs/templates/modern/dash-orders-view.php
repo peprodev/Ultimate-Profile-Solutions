@@ -19,8 +19,7 @@ $mj_order_id = isset( $_GET['view'] ) ? absint( wp_unslash( $_GET['view'] ) ) : 
 $mj_order    = $mj_order_id ? wc_get_order( $mj_order_id ) : false;
 $mj_user     = wp_get_current_user();
 $mj_allowed  = $mj_order && $mj_order instanceof WC_Order && (
-	(int) $mj_order->get_user_id() === (int) $mj_user->ID
-	|| ( ! $mj_order->get_user_id() && $mj_user->user_email && strtolower( $mj_order->get_billing_email() ) === strtolower( $mj_user->user_email ) )
+	( $mj_user->ID && (int) $mj_order->get_user_id() === (int) $mj_user->ID )
 	|| current_user_can( 'manage_woocommerce' )
 );
 $mj_back = $PeproDevUPS_Profile->get_profile_page( array( 'section' => 'orders' ) );

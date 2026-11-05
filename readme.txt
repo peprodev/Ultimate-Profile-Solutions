@@ -2,8 +2,8 @@
 Contributors: amirhpcom, peprodev, blackswanlab
 Donate link: https://peprodev.com/donate/
 Tags: profile, dashboard, login-registration
-Version: 8.3.11
-Stable tag: 8.3.11
+Version: 8.3.12
+Stable tag: 8.3.12
 Requires at least: 5.0
 Tested up to: 7.1
 Requires PHP: 7.2
@@ -165,6 +165,11 @@ Your support and feedback have been key in shaping this plugin into a reliable a
 🎂 Also, a big congratulations to WordPress on its 22nd birthday 🥳🍾!
 We're proud to be part of this amazing journey with the WordPress community 💙
 Here's to many more years of innovation, freedom, and open-source collaboration 😍!
+
+= 8.3.12 =
+Release date: 2026-11-05
+
+* Security: the order view no longer accepts an order because its billing email matches the account email, because an account email can be changed without confirmation. Only the account that placed the order, or a shop manager, can open it.
 
 = 8.3.11 =
 Release date: 2026-11-05
@@ -494,6 +499,9 @@ Release date: 2026-09-27
 - 🐞 Fixed LearnDash issue with incorrect date display
 
 == Upgrade Notice ==
+
+= 8.3.12 =
+Security: orders open only for the account that placed them or a shop manager.
 
 = 8.3.11 =
 Security hardening: the IPPanel NEW and FarazSMS gateways no longer follow HTTP redirects.

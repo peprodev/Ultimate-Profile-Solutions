@@ -8,6 +8,7 @@ Developed by [Pepro Development Group](https://pepro.dev/), Lead Developer: [Ami
 <summary><strong>Version 8.x.x</strong></summary>
 &nbsp;
 
+- [Version 8.3.12](#version-8312)
 - [Version 8.3.11](#version-8311)
 - [Version 8.3.10](#version-8310)
 - [Version 8.3.9](#version-839)
@@ -120,6 +121,10 @@ Developed by [Pepro Development Group](https://pepro.dev/), Lead Developer: [Ami
 </details>
 
 ---
+
+## Version 8.3.12
+- Release date: 2026-11-05 | 1405-08-14  [&uarr;](#table-of-contents)
+- Security: the order view no longer accepts an order because its billing email matches the account email, because an account email can be changed without confirmation. Only the account that placed the order, or a shop manager, can open it.
 
 ## Version 8.3.11
 - Release date: 2026-11-05 | 1405-08-14  [&uarr;](#table-of-contents)
