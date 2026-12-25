@@ -24,7 +24,7 @@ final class PeproSMS_FarazSMS_Gateway extends PeproSMS_Gateway_Base {
   }
   public function sms_verification_gateways($gateways = array()) {
     $gateways["farazsms"] = array(
-      "name"       => _x("FarazSMS (IranPayamak)", "gateway", "peprodev-ups"),
+      "name"       => _x("Faraz SMS", "gateway", "peprodev-ups"),
       "fn_send"    => array($this, "send"),
       "fn_setting" => array($this, "setting"),
     );
@@ -240,11 +240,11 @@ final class PeproSMS_FarazSMS_Gateway extends PeproSMS_Gateway_Base {
     );
     ob_start();
     ?>
-    <p class="font-weight-bold p-3"><?php esc_html_e("FarazSMS (IranPayamak) Setting", "peprodev-ups"); ?></p>
+    <p class="font-weight-bold p-3"><?php esc_html_e("Faraz SMS Setting", "peprodev-ups"); ?></p>
     <div id="farazsms-section" class="col-lg-12 p-0" data-ajax="<?php echo esc_url(admin_url("admin-ajax.php")); ?>" data-nonce="<?php echo esc_attr(wp_create_nonce("pepro_farazsms")); ?>" data-i18n="<?php echo esc_attr(wp_json_encode($i18n)); ?>">
       <p class="pd-gw-section"><?php esc_html_e("Account", "peprodev-ups"); ?></p>
       <div class='col-lg-12 row justify-content-between mb-3 field-opt-farazsms_api_key'>
-        <div class="col-lg-6 label"><span><?php esc_html_e("Api-Key", "peprodev-ups"); ?></span><br><small><a href="https://iranpayamak.com/" target="_blank" rel="noopener noreferrer"><?php esc_html_e("Get the Api-Key from your FarazSMS panel", "peprodev-ups"); ?> &#8599;</a></small></div>
+        <div class="col-lg-6 label"><span><?php esc_html_e("Api-Key", "peprodev-ups"); ?></span><br><small><a href="https://farazsms.com/" target="_blank" rel="noopener noreferrer"><?php esc_html_e("Get the Api-Key from your FarazSMS panel", "peprodev-ups"); ?> &#8599;</a></small></div>
         <div class="col-lg-6"><input name="farazsms_api_key" id="farazsms_api_key" value="<?php echo esc_attr($api_key); ?>" dir="ltr" class='form-input single-required mr-2' autocomplete="new-password" type="password" /></div>
       </div>
       <div class='col-lg-12 row justify-content-between mb-3 field-opt-farazsms_line_number'>

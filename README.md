@@ -30,7 +30,7 @@ Developed by **[Pepro Development Group](https://pepro.dev/)** / Lead Developer:
 - **Login hardening and branding**: change the login address, hide `wp-login.php`, theme the WordPress login screen with a built-in CSS editor.
 - **User dashboard** with unlimited custom sections (each with its own CSS/JS), role or LearnDash course based access rules, WooCommerce orders, downloads and addresses.
 - **Notifications and announcements** from admin to selected or all users.
-- **SMS gateways** for OTP: SMS.ir (v1, v2), FarazSMS / IranPayamak (new in 8.2), IPPanel NEW (Edge API with an access key, pattern and normal SMS, new in 8.3.9), IPPanel (legacy FarazSMS API), Kavenegar, ParsGreen, the WP SMS and Persian WooCommerce SMS plugins (new in 8.2), and more through hooks.
+- **SMS gateways** for OTP: SMS.ir (v1, v2), Faraz SMS (new in 8.2), IPPanel NEW (Edge API with an access key, pattern and normal SMS, new in 8.3.9), IPPanel (legacy FarazSMS API), Kavenegar, ParsGreen, the WP SMS and Persian WooCommerce SMS plugins (new in 8.2), and more through hooks.
 - **Mobile newsletter** subscription with CSV export.
 - **Verification emails** with a configurable subject (default `[site_name] | Verify Email`, "Restore default"), HTML template with **Code / Preview** tabs, placeholders, "Reset to default" and "Send test email".
 - **Modern UI Design** screen (new in 8.2.32): ready color palettes (8.3.7), colors and font sizes of the modern login form and dashboard (buttons, tabs, links, sidebar menu, tables, cards, fields) with the Alwan color picker.
@@ -231,7 +231,7 @@ creates `dist/peprodev-ups-<version>.zip` without development files.
 
 - The Modern UI is now **on by default**. Sites that never saved the 8.1 "Dashboard Texts" page (or saved it with the modules on) get the modern login form and dashboard after updating; sites that saved a module as off keep it off. Constants in `wp-config.php` still win.
 - The "Dashboard Texts" page is gone; its values are migrated into the main option and edited on the Login/Register and Profile screens. Old links to `page=peprodev-ups-ui-texts` redirect to the Profile screen.
-- The old "FarazSMS" / "FarazSMS Pattern" gateways (ippanel.com API) are now labelled "IPPanel / FarazSMS (legacy API)"; their ids and settings are unchanged. The new "FarazSMS (IranPayamak)" gateway uses a separate id (`farazsms`) and settings.
+- The old "FarazSMS" / "FarazSMS Pattern" gateways (ippanel.com API) are now labelled "IPPanel / FarazSMS (legacy API)"; their ids and settings are unchanged. The new "Faraz SMS" gateway uses a separate id (`farazsms`) and settings.
 
 ## Upgrading to 8.1.0
 

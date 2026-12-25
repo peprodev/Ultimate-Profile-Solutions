@@ -71,7 +71,7 @@ Your support and feedback have been key in shaping this plugin into a reliable a
 * Add reCAPTCHA for enhanced security
 * Mobile OTP-based subscription list for users
 * Modify default WordPress login design and behavior
-* SMS Providers: SMS.ir (v1, v2), FarazSMS / IranPayamak (Normal, Pattern), IPPanel NEW (Normal, Pattern), IPPanel legacy API (Normal, Pattern), Kavehnegar (Normal, Pattern), ParsGreen, and any provider of the WP SMS or Persian WooCommerce SMS plugins, with options to add more using hooks
+* SMS Providers: SMS.ir (v1, v2), Faraz SMS (Normal, Pattern), IPPanel NEW (Normal, Pattern), IPPanel legacy API (Normal, Pattern), Kavehnegar (Normal, Pattern), ParsGreen, and any provider of the WP SMS or Persian WooCommerce SMS plugins, with options to add more using hooks
 * Sign in with Google (OAuth 2.0 / OpenID Connect) with optional account creation
 * Modern UI Design screen: colors and font sizes of the modern login form and user dashboard
 * Translate & Replace: change any text of WordPress, LearnDash, WooCommerce or other plugins, and replace text in page HTML or WooCommerce emails
