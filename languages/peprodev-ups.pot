@@ -1418,7 +1418,7 @@ msgstr ""
 
 #: login/include/class-sms-farazsms.php:27
 msgctxt "gateway"
-msgid "FarazSMS (IranPayamak)"
+msgid "Faraz SMS"
 msgstr ""
 
 #. translators: %s: HTTP status code.
@@ -1488,7 +1488,7 @@ msgid "- No pattern (send the message template) -"
 msgstr ""
 
 #: login/include/class-sms-farazsms.php:194
-msgid "FarazSMS (IranPayamak) Setting"
+msgid "Faraz SMS Setting"
 msgstr ""
 
 #: login/include/class-sms-farazsms.php:197

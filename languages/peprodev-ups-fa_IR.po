@@ -1441,8 +1441,8 @@ msgstr "کد تمپلت"
 
 #: login/include/class-sms-farazsms.php:27
 msgctxt "gateway"
-msgid "FarazSMS (IranPayamak)"
-msgstr "فراز اس‌ام‌اس (ایران پیامک)"
+msgid "Faraz SMS"
+msgstr "فراز اس‌ام‌اس"
 
 #. translators: %s: HTTP status code.
 #: login/include/class-sms-farazsms.php:65
@@ -1510,8 +1510,8 @@ msgid "- No pattern (send the message template) -"
 msgstr "- بدون پترن (ارسال متن پیام) -"
 
 #: login/include/class-sms-farazsms.php:194
-msgid "FarazSMS (IranPayamak) Setting"
-msgstr "تنظیمات فراز اس‌ام‌اس (ایران پیامک)"
+msgid "Faraz SMS Setting"
+msgstr "تنظیمات فراز اس‌ام‌اس"
 
 #: login/include/class-sms-farazsms.php:197
 msgid "Api-Key"
